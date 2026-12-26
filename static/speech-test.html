@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>orateloop speech test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+    #transcript { min-height: 3em; white-space: pre-wrap; border: 1px solid #999; padding: 8px; }
+    #error { color: #b00020; }
+    pre { background: #f4f4f4; padding: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Speech capture test</h1>
+
+    <button id="start-btn" type="button">Start</button>
+    <button id="stop-btn" type="button" disabled>Stop</button>
+
+    <p>Status: <span id="status">Idle</span></p>
+    <p>Timer: <span id="timer">0.0</span> s</p>
+    <p>Pauses: <span id="pauses">0</span> (<span id="pause-source">-</span>)</p>
+
+    <h2>Live transcript</h2>
+    <p id="transcript"></p>
+
+    <p id="error" role="alert"></p>
+
+    <h2>Result</h2>
+    <pre id="result"></pre>
+  </main>
+
+  <script type="module">
+    import { createSpeechCapture } from './speech.js';
+
+    const startBtn = document.getElementById('start-btn');
+    const stopBtn = document.getElementById('stop-btn');
+    const statusEl = document.getElementById('status');
+    const timerEl = document.getElementById('timer');
+    const pausesEl = document.getElementById('pauses');
+    const pauseSourceEl = document.getElementById('pause-source');
+    const transcriptEl = document.getElementById('transcript');
+    const errorEl = document.getElementById('error');
+    const resultEl = document.getElementById('result');
+
+    const capture = createSpeechCapture({
+      onUpdate(state) {
+        transcriptEl.textContent = state.transcript;
+        timerEl.textContent = state.durationSec.toFixed(1);
+        pausesEl.textContent = String(state.longPauses);
+        pauseSourceEl.textContent = state.pauseSource;
+        if (state.recording) {
+          statusEl.textContent = 'Recording';
+        }
+      },
+      onError(message) {
+        errorEl.textContent = message;
+      },
+      onResult(result) {
+        statusEl.textContent = 'Stopped';
+        transcriptEl.textContent = result.transcript;
+        timerEl.textContent = result.durationSec.toFixed(1);
+        pausesEl.textContent = String(result.longPauses);
+        pauseSourceEl.textContent = result.pauseSource;
+        resultEl.textContent = JSON.stringify(result, null, 2);
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+      },
+    });
+
+    startBtn.addEventListener('click', () => {
+      errorEl.textContent = '';
+      resultEl.textContent = '';
+      capture.start();
+      if (capture.isRecording()) {
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+      }
+    });
+
+    stopBtn.addEventListener('click', () => {
+      capture.stop();
+    });
+  </script>
+</body>
+</html>

@@ -3,15 +3,508 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>orateloop</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="orateloop is a speaking coach that learns from every attempt.">
+  <title>orateloop — speaking coach</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main>
-    <h1>orateloop</h1>
-    <p>AI speaking coach skeleton.</p>
-  </main>
-  <script src="/speech.js" defer></script>
-  <script src="/app.js" defer></script>
+  <div id="consent-screen" class="consent-shell">
+    <main class="consent-card" aria-labelledby="consent-title">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <div>
+          <p class="eyebrow">Speaking coach that learns</p>
+          <p class="brand-name">orateloop</p>
+        </div>
+      </div>
+
+      <div class="section-head consent-head">
+        <p class="eyebrow">Before your first recording</p>
+        <h1 id="consent-title" tabindex="-1">Consent to record</h1>
+        <p class="lede">
+          Please read these points. The recorder stays locked until you agree.
+        </p>
+      </div>
+
+      <p id="consent-deleted-note" class="note-banner" role="status" hidden></p>
+
+      <ul class="consent-points">
+        <li>
+          <h2>18+ only</h2>
+          <p>Use orateloop only if you are 18 or older. Do not record if you are under 18.</p>
+        </li>
+        <li>
+          <h2>Audio goes to Google</h2>
+          <p>Chrome sends audio to Google for transcription using the browser's speech recognition.</p>
+        </li>
+        <li>
+          <h2>Transcript text goes to Groq</h2>
+          <p>Transcript text is sent to Groq for feedback. Scores are computed in code, not by the AI.</p>
+        </li>
+        <li>
+          <h2>Only scores and lessons are stored</h2>
+          <p>The app stores only scores and lessons (plus the drills it chose). It never stores audio or transcripts. You can delete your data from the footer.</p>
+        </li>
+      </ul>
+
+      <form id="consent-form" class="consent-form" novalidate>
+        <label class="consent-check" for="consent-checkbox">
+          <input id="consent-checkbox" type="checkbox">
+          <span>I am 18 or older and I agree to my audio going to Google and my transcript text going to Groq for feedback.</span>
+        </label>
+        <p id="consent-error" class="alert" role="alert" hidden></p>
+        <button id="consent-accept-btn" class="btn btn-primary btn-wide" type="submit" disabled>
+          Agree and start practising
+        </button>
+      </form>
+
+      <p class="hint">If you do not agree, leave this page without recording.</p>
+    </main>
+  </div>
+
+  <div id="app-shell" class="shell" hidden>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <div>
+          <p class="eyebrow">Speaking coach that learns</p>
+          <h1>orateloop</h1>
+        </div>
+      </div>
+
+      <label class="switch" for="memory-toggle">
+        <span class="switch-copy">
+          <span class="switch-title">Agent memory</span>
+          <span id="memory-state" class="switch-state">On</span>
+        </span>
+        <span class="switch-control">
+          <input id="memory-toggle" type="checkbox" role="switch" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+    </header>
+
+    <nav class="progress-nav" aria-label="Practice progress">
+      <ol id="stepper" class="stepper">
+        <li data-step="task">
+          <span class="step-dot" aria-hidden="true">1</span>
+          <span class="step-name">Task</span>
+        </li>
+        <li data-step="baseline">
+          <span class="step-dot" aria-hidden="true">2</span>
+          <span class="step-name">Baseline</span>
+        </li>
+        <li data-step="diagnose">
+          <span class="step-dot" aria-hidden="true">3</span>
+          <span class="step-name">Diagnosis</span>
+        </li>
+        <li data-step="drill">
+          <span class="step-dot" aria-hidden="true">4</span>
+          <span class="step-name">Drill</span>
+        </li>
+        <li data-step="rerecord">
+          <span class="step-dot" aria-hidden="true">5</span>
+          <span class="step-name">Re-record</span>
+        </li>
+        <li data-step="verdict">
+          <span class="step-dot" aria-hidden="true">6</span>
+          <span class="step-name">Verdict</span>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="workspace">
+      <main id="main" class="flow">
+        <section id="setup-panel" class="panel setup-panel" aria-labelledby="setup-title">
+          <div class="section-head">
+            <p class="eyebrow">Step 1</p>
+            <h2 id="setup-title">What are you practising?</h2>
+            <p class="lede">
+              Pick one task. Speak for at least 20 seconds and 30 words so I can
+              measure your pace, filler words and long pauses.
+            </p>
+          </div>
+
+          <fieldset class="task-picker">
+            <legend class="sr-only">Choose a task type</legend>
+            <label class="task-option">
+              <input type="radio" name="task_type" value="self_intro" checked>
+              <span class="task-card">
+                <span class="task-title">Self introduction</span>
+                <span class="task-desc">Your course, strengths and one example.</span>
+              </span>
+            </label>
+            <label class="task-option">
+              <input type="radio" name="task_type" value="seminar">
+              <span class="task-card">
+                <span class="task-title">Seminar talk</span>
+                <span class="task-desc">Explain one topic to a class clearly.</span>
+              </span>
+            </label>
+            <label class="task-option">
+              <input type="radio" name="task_type" value="lab_viva">
+              <span class="task-card">
+                <span class="task-title">Lab viva</span>
+                <span class="task-desc">Answer questions on your experiment.</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="setup-actions">
+            <button id="start-baseline-btn" class="btn btn-primary btn-wide" type="button">
+              Start baseline recording
+            </button>
+            <p class="hint">Allow microphone access when Chrome asks. Nothing is stored except metrics, drills and lessons.</p>
+          </div>
+        </section>
+
+        <section id="record-panel" class="panel record-panel" aria-labelledby="record-title" hidden>
+          <div class="record-head">
+            <div>
+              <p id="record-phase" class="eyebrow">Baseline attempt</p>
+              <h2 id="record-title">Speak now</h2>
+            </div>
+            <div class="record-status" aria-live="polite">
+              <span id="record-dot" class="record-dot" aria-hidden="true"></span>
+              <span id="status">Idle</span>
+            </div>
+          </div>
+
+          <dl class="record-meta">
+            <div class="meta-item">
+              <dt>Time</dt>
+              <dd><span id="timer">0.0</span><small>s</small></dd>
+            </div>
+            <div class="meta-item">
+              <dt>Long pauses</dt>
+              <dd id="long-pauses">0</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Pause source</dt>
+              <dd id="pause-source" class="meta-small">-</dd>
+            </div>
+          </dl>
+
+          <p id="record-prompt" class="record-prompt" hidden></p>
+          <p id="error" class="alert" role="alert" hidden></p>
+
+          <div class="transcript-wrap">
+            <div class="transcript-label">
+              <span>Live transcript</span>
+              <span class="transcript-note">Filler words are highlighted</span>
+            </div>
+            <p id="transcript" class="transcript" aria-live="polite"></p>
+          </div>
+
+          <div class="record-actions">
+            <button id="stop-btn" class="btn btn-primary btn-wide" type="button" disabled>
+              Stop recording
+            </button>
+            <button id="record-again-invalid-btn" class="btn btn-secondary btn-wide" type="button" hidden>
+              Record another baseline
+            </button>
+          </div>
+        </section>
+
+        <section id="diagnosis-panel" class="panel diagnosis-panel" aria-labelledby="diagnosis-title" hidden>
+          <div class="section-head split">
+            <div>
+              <p class="eyebrow">Step 3 · Diagnosis</p>
+              <h2 id="diagnosis-title">Here is what I heard</h2>
+            </div>
+            <span id="diagnosis-skill-badge" class="badge" hidden></span>
+          </div>
+
+          <p id="next-session-note" class="note-banner" hidden></p>
+
+          <div id="invalid-diagnosis" class="alert-block" hidden>
+            <p id="invalid-diagnosis-text"></p>
+            <button id="retry-baseline-btn" class="btn btn-primary btn-wide" type="button">
+              Record baseline again
+            </button>
+          </div>
+
+          <div id="diagnosis-content">
+            <div class="diagnosis-grid">
+              <div class="gauge-card">
+                <p class="eyebrow">Pace</p>
+                <div class="gauge" data-gauge="diagnosis">
+                  <svg viewBox="0 0 200 118" role="img" aria-label="Speech pace gauge">
+                    <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100"></path>
+                    <path class="gauge-band" d="M 60 30.72 A 80 80 0 0 1 140 30.72"></path>
+                    <line class="gauge-needle" data-gauge-needle x1="100" y1="100" x2="100" y2="38" transform="rotate(0 100 100)"></line>
+                    <circle class="gauge-pivot" cx="100" cy="100" r="5"></circle>
+                  </svg>
+                  <div class="gauge-readout">
+                    <span class="gauge-value" data-gauge-value>-</span>
+                    <span class="gauge-unit">wpm</span>
+                  </div>
+                  <div class="gauge-scale">
+                    <span>60</span>
+                    <span>Target 110–160</span>
+                    <span>210</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="diagnosis-copy">
+                <div class="clarity-row">
+                  <div class="score-tile">
+                    <span class="score-label">Clarity</span>
+                    <span><span id="clarity-score" class="score-value">-</span><span class="score-unit"> / 5</span></span>
+                  </div>
+                  <div class="score-tile">
+                    <span class="score-label">Structure</span>
+                    <span><span id="structure-score" class="score-value">-</span><span class="score-unit"> / 5</span></span>
+                  </div>
+                </div>
+
+                <div class="tip-card">
+                  <p class="eyebrow">Coach tip</p>
+                  <p id="clarity-tip" class="tip-text"></p>
+                  <p id="clarity-source" class="source-note"></p>
+                </div>
+              </div>
+            </div>
+
+            <dl class="metrics-strip">
+              <div><dt>Words</dt><dd id="word-count">-</dd></div>
+              <div><dt>WPM</dt><dd id="wpm">-</dd></div>
+              <div><dt>Fillers</dt><dd id="filler-total">-</dd></div>
+              <div><dt>Fillers / min</dt><dd id="fillers-per-min">-</dd></div>
+              <div><dt>Long pauses / min</dt><dd id="pauses-per-min">-</dd></div>
+              <div><dt>Weakest skill</dt><dd id="weakest-skill">-</dd></div>
+            </dl>
+
+            <div class="filler-counts">
+              <h3>Filler counts</h3>
+              <ul id="filler-list" class="filler-list"></ul>
+            </div>
+
+            <article id="drill-card" class="drill-card" hidden>
+              <div class="drill-head">
+                <div>
+                  <p class="eyebrow">Your drill</p>
+                  <h3 id="drill-title"></h3>
+                </div>
+                <span id="drill-skill" class="badge badge-quiet"></span>
+              </div>
+              <p id="drill-instruction" class="drill-instruction"></p>
+              <button id="record-drill-btn" class="btn btn-primary btn-wide" type="button">
+                Record again after the drill
+              </button>
+              <p class="hint">Practise the drill first, then record your next attempt.</p>
+            </article>
+
+            <div id="no-weak-skill" class="balanced-card" hidden>
+              <h3>All three skills are in the target range.</h3>
+              <p>No drill is needed. Record another baseline if you want to check again.</p>
+              <button id="retry-baseline-btn-2" class="btn btn-secondary btn-wide" type="button">
+                Record another baseline
+              </button>
+            </div>
+
+            <div id="recall-card" class="recall-card">
+              <h3>Recalled from memory</h3>
+              <ul id="recalled-list" class="recall-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="verdict-panel" class="panel verdict-panel" aria-labelledby="verdict-title" hidden>
+          <div class="section-head split">
+            <div>
+              <p class="eyebrow">Step 6 · Verdict</p>
+              <h2 id="verdict-title">Did the drill help?</h2>
+            </div>
+            <span id="verdict-badge" class="badge" hidden></span>
+          </div>
+
+          <div id="verdict-invalid" class="alert-block" hidden>
+            <p id="verdict-invalid-text"></p>
+            <button id="retry-verify-btn" class="btn btn-primary btn-wide" type="button">
+              Record after the drill again
+            </button>
+          </div>
+
+          <div id="verdict-content">
+            <p id="verdict-headline" class="verdict-headline"></p>
+            <p id="failure-message" class="failure-message" hidden>
+              That drill didn't help. That was my mistake, so I'll try another.
+            </p>
+            <p id="verdict-explanation" class="verdict-explanation"></p>
+            <p id="verdict-explanation-source" class="source-note"></p>
+
+            <div class="comparison-head">
+              <h3>Before and after</h3>
+              <p id="comparison-skill" class="comparison-caption"></p>
+            </div>
+
+            <div class="comparison-grid" aria-label="Before and after comparison">
+              <div class="comparison-card">
+                <span class="comparison-label">Pace</span>
+                <div class="comparison-values">
+                  <span id="before-wpm" class="compare-before">-</span>
+                  <span class="compare-arrow" aria-hidden="true">→</span>
+                  <strong id="after-wpm">-</strong>
+                </div>
+                <span class="comparison-unit">wpm</span>
+                <span id="delta-wpm" class="delta"></span>
+              </div>
+              <div class="comparison-card">
+                <span class="comparison-label">Fillers</span>
+                <div class="comparison-values">
+                  <span id="before-fillers" class="compare-before">-</span>
+                  <span class="compare-arrow" aria-hidden="true">→</span>
+                  <strong id="after-fillers">-</strong>
+                </div>
+                <span class="comparison-unit">per min</span>
+                <span id="delta-fillers" class="delta"></span>
+              </div>
+              <div class="comparison-card">
+                <span class="comparison-label">Long pauses</span>
+                <div class="comparison-values">
+                  <span id="before-pauses" class="compare-before">-</span>
+                  <span class="compare-arrow" aria-hidden="true">→</span>
+                  <strong id="after-pauses">-</strong>
+                </div>
+                <span class="comparison-unit">per min</span>
+                <span id="delta-pauses" class="delta"></span>
+              </div>
+            </div>
+
+            <div class="verdict-bottom">
+              <div class="gauge-card gauge-card-compact">
+                <p class="eyebrow">After-attempt pace</p>
+                <div class="gauge" data-gauge="verdict">
+                  <svg viewBox="0 0 200 118" role="img" aria-label="After-attempt speech pace gauge">
+                    <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100"></path>
+                    <path class="gauge-band" d="M 60 30.72 A 80 80 0 0 1 140 30.72"></path>
+                    <line class="gauge-needle" data-gauge-needle x1="100" y1="100" x2="100" y2="38" transform="rotate(0 100 100)"></line>
+                    <circle class="gauge-pivot" cx="100" cy="100" r="5"></circle>
+                  </svg>
+                  <div class="gauge-readout">
+                    <span class="gauge-value" data-gauge-value>-</span>
+                    <span class="gauge-unit">wpm</span>
+                  </div>
+                  <div class="gauge-scale">
+                    <span>60</span>
+                    <span>Target 110–160</span>
+                    <span>210</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="verdict-side">
+                <article id="lesson-card" class="lesson-card" aria-live="polite" hidden>
+                  <div class="lesson-card-head">
+                    <p class="eyebrow">Lesson saved</p>
+                    <span id="lesson-version" class="badge badge-quiet"></span>
+                  </div>
+                  <p id="lesson-text" class="lesson-text"></p>
+                  <div class="lesson-stats">
+                    <span class="lesson-stat">Wins <strong id="lesson-wins">0</strong></span>
+                    <span class="lesson-stat">Losses <strong id="lesson-losses">0</strong></span>
+                  </div>
+                </article>
+
+                <button id="next-round-btn" class="btn btn-primary btn-wide" type="button">
+                  Start next round
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="trace-panel" aria-labelledby="trace-title">
+        <div class="trace-head">
+          <div>
+            <p class="eyebrow">Why I chose this</p>
+            <h2 id="trace-title">Agent Decision Trace</h2>
+          </div>
+          <span id="trace-status" class="trace-status">Ready</span>
+        </div>
+
+        <ol id="trace-steps" class="trace-steps">
+          <li data-trace-step="observe" data-status="pending">
+            <span class="trace-marker" aria-hidden="true"></span>
+            <div class="trace-copy">
+              <h3>Observe</h3>
+              <p id="trace-observe">I will measure your first recording.</p>
+            </div>
+          </li>
+          <li data-trace-step="diagnose" data-status="pending">
+            <span class="trace-marker" aria-hidden="true"></span>
+            <div class="trace-copy">
+              <h3>Diagnose</h3>
+              <p id="trace-diagnose">I will find the weakest skill.</p>
+            </div>
+          </li>
+          <li data-trace-step="recall" data-status="pending">
+            <span class="trace-marker" aria-hidden="true"></span>
+            <div class="trace-copy">
+              <h3>Recall</h3>
+              <p id="trace-recall">I will check lessons from memory.</p>
+            </div>
+          </li>
+          <li data-trace-step="drill" data-status="pending">
+            <span class="trace-marker" aria-hidden="true"></span>
+            <div class="trace-copy">
+              <h3>Drill</h3>
+              <p id="trace-drill">I will choose one practice drill.</p>
+            </div>
+          </li>
+          <li data-trace-step="verify" data-status="pending">
+            <span class="trace-marker" aria-hidden="true"></span>
+            <div class="trace-copy">
+              <h3>Verify</h3>
+              <p id="trace-verify">I will compare your attempt after the drill.</p>
+            </div>
+          </li>
+          <li data-trace-step="learn" data-status="pending">
+            <span class="trace-marker" aria-hidden="true"></span>
+            <div class="trace-copy">
+              <h3>Learn</h3>
+              <p id="trace-learn">I will save what worked or what did not.</p>
+            </div>
+          </li>
+        </ol>
+
+        <details id="raw-trace-details" class="raw-trace" hidden>
+          <summary>Technical detail</summary>
+          <ol id="raw-trace-list" class="raw-trace-list"></ol>
+        </details>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <p>No audio or transcripts are stored. Only metrics, drills and lessons.</p>
+      <div class="footer-actions">
+        <button id="delete-data-btn" class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="delete-confirm">
+          Delete my data
+        </button>
+      </div>
+      <div id="delete-confirm" class="confirm-card" role="alertdialog" aria-labelledby="delete-confirm-title" aria-describedby="delete-confirm-desc" hidden>
+        <h2 id="delete-confirm-title">Delete all my data?</h2>
+        <p id="delete-confirm-desc">This permanently deletes your saved scores, drills and lessons for this device from the server and clears local data on this browser. It cannot be undone.</p>
+        <p id="delete-error" class="alert" role="alert" hidden></p>
+        <div class="confirm-actions">
+          <button id="delete-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="delete-confirm-btn" class="btn btn-primary" type="button">Yes, delete my data</button>
+        </div>
+      </div>
+      <p id="delete-status" class="source-note" role="status" hidden></p>
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
