@@ -286,4 +286,5 @@ MIT Licence © 2026 Sourya Goteti. See [`LICENSE`](LICENSE).
 
 - **OpenCode** (DeepSeek V4.1 Flash 1214 Free) — implementation, tests, simulation, documentation and repository setup.
 - **Nemotron 3.5 Super VL** (NVIDIA via OpenRouter) — this agent's reasoning and tool use for code edits and fixes.
+- **GLM 5.3 Flash** — demo-video production and GitHub sync.
 - **Claude** — planning and prompts.
