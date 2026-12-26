@@ -1,6 +1,8 @@
-# orateloop
+# OrateLoop
 
-AI speaking coach for diploma and college students: self-introduction, seminar talk and lab viva. The agent measures a recording, diagnoses one weak skill, recalls relevant lessons, prescribes a drill, verifies the next attempt and learns from the result. No model retraining: feedback is stored as structured lessons in SQLite.
+AI speaking coach built for the **LearningPanda National AI Agents Hackathon 2026** — **Track 2: Agent Memory, Continual Learning and Orchestration**, problem statement **PS07: AI Agents That Learn From Experience and Mistakes** ([official problem statements](https://www.learningpanda.ai/hackathon)).
+
+Self-introduction, seminar talk and lab viva practice for diploma and college students. The agent measures a recording, diagnoses one weak skill, recalls relevant lessons, prescribes a drill, verifies the next attempt and learns from the result. No model retraining: feedback is stored as structured lessons in SQLite.
 
 FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optional, with rule-based fallback)
 
@@ -10,30 +12,32 @@ FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optio
 
 **Solution.** orateloop runs an explicit observe → diagnose → recall → drill → verify → learn loop. Scores (words per minute, filler-word rate, long-pause rate) are computed in code, never by an LLM. The app records each outcome, identifies a cause, writes or updates a lesson, and uses that structured memory on the next attempt. Memory can be switched off to compare against random drill selection. The same loop transfers lessons between self-intro, seminar and lab-viva tasks. It works without any API key using deterministic rule-based coaching text; only optional clarity tips, explanations and lesson wording use Groq.
 
-## PS07 capabilities
+## PS07 expected capabilities
 
-| Capability | File and function | Status | Evidence (test or result) |
+Official PS07 wording is quoted in the first column.
+
+| PS07 expected capability | File and function | Status | Evidence (test or result) |
 | --- | --- | --- | --- |
-| Record outcomes | `app/agent.py` `verify_experience`, `classify_outcome`; `app/metrics.py` `is_success`; `app/db.py` `finish_experience` | Done | `tests/test_agent.py::test_diagnose_and_verify_api`, `test_agent_uses_llm_results_and_saves_time_and_tokens`; `tests/test_db.py::test_start_and_finish_experience`, `test_finish_experience_failure_stores_zero` |
-| Find causes | `app/agent.py` `classify_outcome`, `_improved`, `_worsened` | Done (heuristic: `no_change`, `got_worse`, `small_gain`, `new_weakness`) | `tests/test_agent.py::test_failure_cause_classification`, `test_verify_new_weakness_cause_in_experience_and_response` |
-| Write lessons | `app/llm.py` `explain_outcome`, `_rule_outcome`; `app/agent.py` `verify_experience`, `_distinct_lesson_text` | Done | `tests/test_llm.py::test_explain_outcome_accepts_valid_llm_json`, `test_explain_outcome_rejects_long_lesson_and_uses_rules`, `test_explain_outcome_forced_error_uses_rules`; `tests/test_agent.py::test_agent_loop_uses_rule_fallback_when_groq_fails` |
-| Keep structured memory | `app/db.py` `_connection`, `start_experience`, `finish_experience`, `record_outcome`, `get_lessons`, `update_lesson_text`, `get_lesson_history` | Done | `tests/test_db.py::test_schema_columns`, `test_record_outcome_upserts_unique_lesson`, `test_get_lessons_filters_by_user_skill_and_active`, `test_update_lesson_text_bumps_version_and_archives_history`, `test_delete_user_removes_only_that_users_data` |
-| Recall relevant lessons | `app/agent.py` `recall_lessons`; `app/db.py` `get_lessons` | Done (skill filter + task/evidence/recency score) | `tests/test_agent.py::test_recall_ranking_transfer_and_trace_scores`, `test_lessons_transfer_to_unseen_task_type`, `test_memory_false_skips_recall_and_chooses_random_drill`; `RESULTS.md` retrieval relevance 100.0% (10/10) |
-| Change plans | `app/drills.py` `choose_drill`, `drill_score`, `set_lesson_active`; `app/agent.py` `diagnose`; `static/app.js` `renderDiagnosis` (next-session note) | Done (next-drill choice only) | `tests/test_agent.py::test_after_one_failure_next_diagnose_chooses_other_drill`; `tests/test_drills.py::test_choose_drill_retires_low_score_drill`, `test_choose_drill_never_leaves_skill_without_active_drill`; `RESULTS.md` repeated-mistake rate 32.8% vs 49.7% |
-| Update stale lessons | `app/agent.py` `verify_experience`, `_distinct_lesson_text`; `app/db.py` `get_recent_results`, `update_lesson_text`, `get_lesson_history` | Done (rewrites after 2 contradicted results) | `tests/test_agent.py::test_contradicted_lesson_gets_new_version_and_history`; `tests/test_db.py::test_update_lesson_text_bumps_version_and_archives_history` |
-| Transfer to unseen tasks | `app/agent.py` `recall_lessons` (`same_task`, `transferred`), `diagnose`; `static/app.js` `renderRecalled` | Done (same-skill transfer heuristic) | `tests/test_agent.py::test_recall_ranking_transfer_and_trace_scores`, `test_lessons_transfer_to_unseen_task_type`; `RESULTS.md` `lab_viva` success rate 63.4% vs 49.0% |
+| Record successful and unsuccessful task executions | `app/agent.py` `verify_experience`, `classify_outcome`; `app/metrics.py` `is_success`; `app/db.py` `finish_experience` | Done | `tests/test_agent.py::test_diagnose_and_verify_api`, `test_agent_uses_llm_results_and_saves_time_and_tokens`; `tests/test_db.py::test_start_and_finish_experience`, `test_finish_experience_failure_stores_zero` |
+| Identify mistakes and their underlying causes | `app/agent.py` `classify_outcome`, `_improved`, `_worsened` | Done (heuristic: `no_change`, `got_worse`, `small_gain`, `new_weakness`) | `tests/test_agent.py::test_failure_cause_classification`, `test_verify_new_weakness_cause_in_experience_and_response` |
+| Generate reusable lessons from previous experiences | `app/llm.py` `explain_outcome`, `_rule_outcome`; `app/agent.py` `verify_experience`, `_distinct_lesson_text` | Done | `tests/test_llm.py::test_explain_outcome_accepts_valid_llm_json`, `test_explain_outcome_rejects_long_lesson_and_uses_rules`, `test_explain_outcome_forced_error_uses_rules`; `tests/test_agent.py::test_agent_loop_uses_rule_fallback_when_groq_fails` |
+| Maintain a structured experience memory | `app/db.py` `_connection`, `start_experience`, `finish_experience`, `record_outcome`, `get_lessons`, `update_lesson_text`, `get_lesson_history` | Done | `tests/test_db.py::test_schema_columns`, `test_record_outcome_upserts_unique_lesson`, `test_get_lessons_filters_by_user_skill_and_active`, `test_update_lesson_text_bumps_version_and_archives_history`, `test_delete_user_removes_only_that_users_data` |
+| Retrieve relevant lessons for new tasks | `app/agent.py` `recall_lessons`; `app/db.py` `get_lessons` | Done (skill filter + task/evidence/recency score) | `tests/test_agent.py::test_recall_ranking_transfer_and_trace_scores`, `test_lessons_transfer_to_unseen_task_type`, `test_memory_false_skips_recall_and_chooses_random_drill`; `RESULTS.md` retrieval relevance 100.0% (10/10) |
+| Modify future plans based on previous outcomes | `app/drills.py` `choose_drill`, `drill_score`, `set_lesson_active`; `app/agent.py` `diagnose`; `static/app.js` `renderDiagnosis` (next-session note) | Done (next-drill choice only) | `tests/test_agent.py::test_after_one_failure_next_diagnose_chooses_other_drill`; `tests/test_drills.py::test_choose_drill_retires_low_score_drill`, `test_choose_drill_never_leaves_skill_without_active_drill`; `RESULTS.md` repeated-mistake rate 32.8% vs 49.7% |
+| Update outdated or incorrect lessons | `app/agent.py` `verify_experience`, `_distinct_lesson_text`; `app/db.py` `get_recent_results`, `update_lesson_text`, `get_lesson_history` | Done (rewrites after 2 contradicted results) | `tests/test_agent.py::test_contradicted_lesson_gets_new_version_and_history`; `tests/test_db.py::test_update_lesson_text_bumps_version_and_archives_history` |
+| Transfer learned strategies to related but unseen tasks | `app/agent.py` `recall_lessons` (`same_task`, `transferred`), `diagnose`; `static/app.js` `renderRecalled` | Done (same-skill transfer heuristic) | `tests/test_agent.py::test_recall_ranking_transfer_and_trace_scores`, `test_lessons_transfer_to_unseen_task_type`; `RESULTS.md` `lab_viva` success rate 63.4% vs 49.0% |
 
 ## Metrics
 
-All values below are copied from [`RESULTS.md`](RESULTS.md). The learner is **simulated** (each skill has a better drill that works 75% of the time and a worse drill that works 25%, with a 20% `lab_viva` flip), but every session calls the real `agent.diagnose` and `agent.verify_experience` against a temporary SQLite database.
+Official PS07 evaluation metrics are mapped to the values copied from [`RESULTS.md`](RESULTS.md). The learner is **simulated** (each skill has a better drill that works 75% of the time and a worse drill that works 25%, with a 20% `lab_viva` flip), but every session calls the real `agent.diagnose` and `agent.verify_experience` against a temporary SQLite database.
 
-| # | Metric | Memory on | Memory off | Type |
-| --- | --- | --- | --- | --- |
-| 1 | Repeated-mistake rate (after a same-skill failure) | 32.8% (363/1106) | 49.7% (546/1098) | Simulated learner |
-| 2 | Success rate | Sessions 1-10: 58.8% (576/980)<br>Sessions 11-20: 68.1% (708/1039)<br>Sessions 21-30: 70.1% (696/993) | Sessions 1-10: 57.3% (584/1020)<br>Sessions 11-20: 49.8% (479/961)<br>Sessions 21-30: 51.9% (523/1007) | Simulated learner |
-| 3 | `lab_viva` success rate (unseen task) | 63.4% (387/610) | 49.0% (289/590) | Simulated learner |
-| 4 | Retrieval relevance, top-1 on 10 labelled situations | 100.0% (10/10) | n/a (memory off skips recall) | Simulated cases, hand-labelled |
-| 5 | Overhead | 5a. Average recall time: 0.916 ms (3622 calls)<br>5b. LLM calls per loop: 2.00 stage calls/loop (7244 / 3622 loops)<br>5c. Tokens and time from real LLM runs: none yet (0 real LLM calls; 7244 rule-fallback stage calls) | 5a. Average recall time: n/a (0 calls)<br>5b. LLM calls per loop: 2.00 stage calls/loop (7156 / 3578 loops)<br>5c. Tokens and time from real LLM runs: none yet (0 real LLM calls; 7156 rule-fallback stage calls) | Real measurements during the simulation run; no real LLM run yet |
+| # | PS07 evaluation metric | `RESULTS.md` metric | Memory on | Memory off | Type |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Reduction in repeated mistakes | Repeated-mistake rate (after a same-skill failure) | 32.8% (363/1106) | 49.7% (546/1098) | Simulated learner |
+| 2 | Improvement in task completion rate over time | Success rate | Sessions 1-10: 58.8% (576/980)<br>Sessions 11-20: 68.1% (708/1039)<br>Sessions 21-30: 70.1% (696/993) | Sessions 1-10: 57.3% (584/1020)<br>Sessions 11-20: 49.8% (479/961)<br>Sessions 21-30: 51.9% (523/1007) | Simulated learner |
+| 3 | Generalization to unseen tasks | `lab_viva` success rate (unseen task) | 63.4% (387/610) | 49.0% (289/590) | Simulated learner |
+| 4 | Memory retrieval relevance | Retrieval relevance, top-1 on 10 labelled situations | 100.0% (10/10) | n/a (memory off skips recall) | Simulated cases, hand-labelled |
+| 5 | Additional computational overhead | Overhead | 5a. Average recall time: 0.916 ms (3622 calls)<br>5b. LLM calls per loop: 2.00 stage calls/loop (7244 / 3622 loops)<br>5c. Tokens and time from real LLM runs: none yet (0 real LLM calls; 7244 rule-fallback stage calls) | 5a. Average recall time: n/a (0 calls)<br>5b. LLM calls per loop: 2.00 stage calls/loop (7156 / 3578 loops)<br>5c. Tokens and time from real LLM runs: none yet (0 real LLM calls; 7156 rule-fallback stage calls) | Real measurements during the simulation run; no real LLM run yet |
 
 The 10 retrieval labels are in `RESULTS.md` and `simulate.py` (`RETRIEVAL_CASES`) so the labels can be checked independently.
 
@@ -138,6 +142,14 @@ Transitive dependencies remain under their own licences. Chrome Web Speech API /
 ## Licence
 
 MIT Licence © 2026 Sourya Goteti. See [`LICENSE`](LICENSE).
+
+## Hackathon submission notes
+
+- **Event:** LearningPanda National AI Agents Hackathon 2026 (21–27 Dec 2026).
+- **Selected problem statement:** Track 2, PS07 — AI Agents That Learn From Experience and Mistakes.
+- **Public GitHub repository:** <https://github.com/souryacodes/orateloop>.
+- **AI coding tools:** declared under "AI tools used".
+- **Demo video:** the hackathon requires a 2–3 minute demo video submitted with the public repository; it is uploaded separately from this repo.
 
 ## AI tools used
 
