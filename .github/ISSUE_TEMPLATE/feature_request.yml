@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a focused improvement to OrateLoop.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the student or maintainer problem, not only the UI change.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should happen, and which part of the loop or docs changes?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This keeps scores computed in code, not by an LLM.
+          required: true
+        - label: This does not store audio or transcripts.
+          required: true
+        - label: This works without an API key using the rule-based fallback.
+          required: true

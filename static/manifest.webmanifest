@@ -1,6 +1,6 @@
 {
-  "name": "orateloop — speaking coach",
-  "short_name": "orateloop",
+  "name": "OrateLoop — speaking coach",
+  "short_name": "OrateLoop",
   "description": "A speaking coach that learns from every attempt.",
   "id": "/",
   "start_url": "/",

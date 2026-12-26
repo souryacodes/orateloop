@@ -81,8 +81,9 @@ def test_consent_gate_manifest_and_icons_are_served(client):
     assert 'id="delete-confirm"' in html
     assert "18+ only" in html
     assert "Chrome sends audio to Google for transcription" in html
-    assert "Transcript text is sent to Groq for feedback" in html
+    assert "When Groq feedback is enabled, transcript text is sent to Groq" in html
     assert "The app stores only scores and lessons" in html
+    assert "OrateLoop" in html
 
     manifest_response = client.get("/manifest.webmanifest")
     assert manifest_response.status_code == 200

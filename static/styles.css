@@ -1453,6 +1453,43 @@ mark.filler {
   }
 }
 
+@media (max-width: 859px) {
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    overflow-x: visible;
+    padding: 2px 0 4px;
+  }
+
+  .stepper li {
+    min-width: 0;
+    padding: 4px 8px 4px 5px;
+    gap: 5px;
+    font-size: 0.74rem;
+  }
+
+  .step-dot {
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+    font-size: 0.68rem;
+  }
+
+  .step-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 379px) {
+  .stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Wider screens */
 
 @media (min-width: 560px) {

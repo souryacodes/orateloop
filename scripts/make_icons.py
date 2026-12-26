@@ -18,7 +18,7 @@ FOREGROUND = (255, 253, 248)  # Warm white.
 def _blend(background: tuple[int, int, int], foreground: tuple[int, int, int], alpha: float) -> bytes:
     return bytes(
         round(bg + (fg - bg) * alpha)
-        for bg, fg in zip(background, foreground)
+        for bg, fg in zip(background, foreground, strict=False)
     )
 
 

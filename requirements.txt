@@ -2,5 +2,3 @@ fastapi==0.168.5
 uvicorn==0.58.0
 groq==1.7.0
 python-dotenv==1.2.5
-httpx2==2.18.2
-pytest==9.2.0

@@ -6,7 +6,6 @@ from fastapi.testclient import TestClient
 
 from app import agent, db, drills
 from app.main import app
-from app.metrics import compute_metrics
 
 
 @pytest.fixture

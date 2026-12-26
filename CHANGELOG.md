@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to OrateLoop are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-26
+
+### Added
+
+- Six-stage learning loop: observe, diagnose, recall, drill, verify, learn.
+- Deterministic speech metrics for pace, filler words and long pauses, all computed in code.
+- SQLite memory for experiences, lessons and versioned lesson history.
+- Lesson recall with same-task, evidence and recency scoring, including same-skill transfer to unseen tasks.
+- Drill selection with smoothed win/loss scoring and automatic retirement of weak drills.
+- Rule-based coaching fallback that works without any API key, plus optional Groq clarity tips and lesson wording.
+- Phone-first PWA interface with consent gate, light/dark themes, Agent Decision Trace and data deletion.
+- Linux and Android USB port-forwarding setup instructions.
+- Reproducible simulation harness (`simulate.py`) and results in `RESULTS.md`.
+- 54 tests covering metrics, drills, database, agent loop, LLM fallback, API, PWA assets and data deletion.
+- GitHub Actions CI, Ruff linting, contribution/security/community files and architecture/demo docs.
+
+[Unreleased]: https://github.com/souryacodes/orateloop/compare/v1.0.0...main
+[1.0.0]: https://github.com/souryacodes/orateloop/releases/tag/v1.0.0

@@ -17,7 +17,14 @@ from app.metrics import (
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
 
-app = FastAPI(title="orateloop")
+app = FastAPI(
+    title="OrateLoop API",
+    version="1.0.0",
+    description=(
+        "Self-improving speaking coach API. Scores are computed in code; "
+        "coaching text has a deterministic rule-based fallback."
+    ),
+)
 
 
 class ScoreRequest(BaseModel):
