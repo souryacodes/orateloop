@@ -1,0 +1,1 @@
+"""Simulation harness. Starter placeholder."""
