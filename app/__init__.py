@@ -1,1 +1,1 @@
-"""OrateLoop application package."""
+"""orateloop application package."""

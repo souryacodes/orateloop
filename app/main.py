@@ -1,4 +1,4 @@
-"""FastAPI entry point for OrateLoop."""
+"""FastAPI entry point for orateloop."""
 
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
 
-app = FastAPI(title="OrateLoop")
+app = FastAPI(title="orateloop")
 
 
 @app.get("/api/health")
