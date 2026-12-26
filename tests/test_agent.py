@@ -1,5 +1,5 @@
 import sqlite3
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -158,7 +158,7 @@ def test_recall_ranking_transfer_and_trace_scores(db_path):
     db.record_outcome(
         user, "pace", pace_b["id"], True, "Lesson B", "self_intro", db_path=db_path
     )
-    old_time = (datetime.now(timezone.utc) - timedelta(days=60)).isoformat()
+    old_time = (datetime.now(UTC) - timedelta(days=60)).isoformat()
     conn = sqlite3.connect(db_path)
     try:
         conn.execute(

@@ -6,7 +6,7 @@ Built for the **LearningPanda National AI Agents Hackathon 2026** — **Track 2:
 <p align="center">
   <a href="https://github.com/souryacodes/orateloop/actions/workflows/ci.yml"><img src="https://github.com/souryacodes/orateloop/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
-  <a href="requirements.txt"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10+"></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.11+"></a>
   <a href="https://www.learningpanda.ai/hackathon"><img src="https://img.shields.io/badge/LearningPanda-PS07-0f766e" alt="LearningPanda PS07"></a>
 </p>
 
@@ -77,7 +77,7 @@ The **Agent Decision Trace** panel in the app shows these same six stages with t
 
 ## Quick start on Linux
 
-Tested with Python 3 and SQLite from the standard library. No Docker, Node build step, local model, vector database or paid service is required. Chrome or Edge is recommended for speech recognition.
+Tested with Python 3.11+ and SQLite from the standard library. No Docker, Node build step, local model, vector database or paid service is required. Chrome or Edge is recommended for speech recognition.
 
 ```bash
 sudo apt update
@@ -229,7 +229,7 @@ node --check static/speech.js
 .venv/bin/pytest -q
 ```
 
-GitHub Actions runs the same checks on Python 3.10, 3.11 and 3.12 for pushes and pull requests. The frontend guard fails CI if `innerHTML` appears under `static/`. Browser speech capture is exercised through `static/speech-test.html` and the API/UI contract tests; there is no full automated browser test suite.
+GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and pull requests. The frontend guard fails CI if `innerHTML` appears under `static/`. Browser speech capture is exercised through `static/speech-test.html` and the API/UI contract tests; there is no full automated browser test suite.
 
 ## Privacy
 

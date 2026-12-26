@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import random
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -122,7 +122,7 @@ def recall_lessons(
     db_path: str | Path | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Rank this skill's active lessons by relevance and build trace lines."""
-    current_time = now or datetime.now(timezone.utc)
+    current_time = now or datetime.now(UTC)
     lessons = db.get_lessons(user_id, skill, db_path=db_path)
     trace: list[str] = []
 
@@ -146,7 +146,7 @@ def recall_lessons(
             try:
                 changed = datetime.fromisoformat(updated_at)
                 if changed.tzinfo is None:
-                    changed = changed.replace(tzinfo=timezone.utc)
+                    changed = changed.replace(tzinfo=UTC)
                 age_days = max(0.0, (current_time - changed).total_seconds() / 86400.0)
                 recency_score = max(0.0, 1.0 - age_days / 30.0)
             except ValueError:

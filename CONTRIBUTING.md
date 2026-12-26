@@ -10,7 +10,7 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt
 ```
 
-`requirements.txt` contains runtime-only dependencies. `requirements-dev.txt` adds `pytest`, `ruff`, and the `httpx2` transport used by FastAPI's `TestClient`.
+`requirements.txt` contains runtime-only dependencies. `requirements-dev.txt` adds `pytest`, `ruff`, and the `httpx2` transport used by FastAPI's `TestClient`. Development requires Python 3.11+ (required by the pinned FastAPI release).
 
 ## Run checks before opening a pull request
 

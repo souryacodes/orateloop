@@ -13,7 +13,7 @@ import random
 import sqlite3
 import tempfile
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -413,7 +413,7 @@ def _seed_lesson(
 
 def run_retrieval_evaluation(db_path: Path) -> list[dict[str, Any]]:
     """Run the 10 labelled mixed-lesson situations through recall_lessons."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     results: list[dict[str, Any]] = []
 
     for case in RETRIEVAL_CASES:
