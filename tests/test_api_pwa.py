@@ -1,10 +1,29 @@
 import struct
+import subprocess
+import sys
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app import db
 from app.main import app
+
+
+def test_testclient_import_has_no_deprecated_httpx_fallback():
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-W",
+            "error::starlette.exceptions.StarletteDeprecationWarning",
+            "-c",
+            "from fastapi.testclient import TestClient; print(TestClient.__name__)",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "TestClient" in result.stdout
 
 
 @pytest.fixture
