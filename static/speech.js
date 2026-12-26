@@ -343,6 +343,11 @@ export function createSpeechCapture(options = {}) {
           longPauses += 1;
         }
       }
+    } else if (pauseSource === 'gaps') {
+      // Phone / fallback: count a long silence after the last spoken word.
+      if (lastResultAt !== null && stopTime - lastResultAt >= PAUSE_THRESHOLD_MS) {
+        longPauses += 1;
+      }
     }
     cleanupAnalyser();
 

@@ -988,7 +988,12 @@ function renderDiagnosis(data, memoryUsed) {
   }
 
   const lastFailure = loadLastFailure();
-  if (lastFailure && data.drill && data.drill.title) {
+  if (
+    lastFailure &&
+    data.drill &&
+    data.drill.title &&
+    lastFailure.skill === data.skill
+  ) {
     nextSessionNote.textContent = `Last time ${lastFailure.drillTitle} didn't help, so today we try ${data.drill.title}.`;
     nextSessionNote.hidden = false;
     clearLastFailure();
