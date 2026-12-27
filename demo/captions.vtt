@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.220 --> 00:00:01.516
+A student stands up to speak.
+
+2
+00:00:01.516 --> 00:00:02.898
+and the room goes quiet.
+
+3
+00:00:03.462 --> 00:00:05.224
+Speaking advice is generic.
+
+4
+00:00:05.707 --> 00:00:07.124
+You can't tell if a drill helped your next
+
+5
+00:00:07.124 --> 00:00:08.040
+attempt.
+
+6
+00:00:08.565 --> 00:00:09.913
+That's why we built OrateLoop:
+
+7
+00:00:09.930 --> 00:00:11.537
+a web speaking coach for diploma and college
+
+8
+00:00:11.537 --> 00:00:12.452
+students.
+
+9
+00:00:12.901 --> 00:00:14.853
+It scores every attempt in code.
+
+10
+00:00:15.354 --> 00:00:17.013
+And it remembers what worked.
+
+11
+00:00:17.574 --> 00:00:19.267
+Consent first: audio goes to Google.
+
+12
+00:00:19.267 --> 00:00:20.700
+and only scores are stored.
+
+13
+00:00:21.149 --> 00:00:22.825
+Agree. and the practice opens with three task
+
+14
+00:00:22.825 --> 00:00:24.604
+cards and the decision trace.
+
+15
+00:00:25.082 --> 00:00:25.911
+You pick the task.
+
+16
+00:00:25.911 --> 00:00:27.984
+from a self introduction to a lab viva.
+
+17
+00:00:28.502 --> 00:00:30.610
+It measures your pace and filler words.
+
+18
+00:00:31.128 --> 00:00:32.700
+Long pauses count too.
+
+19
+00:00:33.180 --> 00:00:35.063
+You record your baseline attempt.
+
+20
+00:00:35.547 --> 00:00:37.689
+The live transcript builds as you speak.
+
+21
+00:00:38.207 --> 00:00:39.503
+Filler words light up.
+
+22
+00:00:39.969 --> 00:00:42.215
+It needs twenty seconds and thirty words.
+
+23
+00:00:42.733 --> 00:00:44.806
+Nothing is stored except metrics.
+
+24
+00:00:45.252 --> 00:00:46.599
+The code finds your weakest skill.
+
+25
+00:00:46.599 --> 00:00:47.808
+here filler words.
+
+26
+00:00:48.292 --> 00:00:49.449
+One drill is prescribed:
+
+27
+00:00:49.466 --> 00:00:50.935
+pause instead of the filler.
+
+28
+00:00:51.470 --> 00:00:52.783
+A coach tip comes from rules.
+
+29
+00:00:52.783 --> 00:00:53.854
+not from a model.
+
+30
+00:00:54.260 --> 00:00:55.417
+Practise the drill first:
+
+31
+00:00:55.434 --> 00:00:56.644
+pause silently for one second.
+
+32
+00:00:56.644 --> 00:00:58.008
+then say your next word.
+
+33
+00:00:58.434 --> 00:01:00.559
+Every attempt runs the six-stage loop.
+
+34
+00:01:01.060 --> 00:01:02.856
+Observe records and measures.
+
+35
+00:01:03.340 --> 00:01:05.327
+Diagnose finds the weakest skill.
+
+36
+00:01:05.827 --> 00:01:07.330
+Recall checks memory.
+
+37
+00:01:07.883 --> 00:01:09.680
+Drill picks the best active one.
+
+38
+00:01:10.181 --> 00:01:11.770
+Verify compares before and after;
+
+39
+00:01:11.804 --> 00:01:13.707
+Learn saves the outcome and the lesson.
+
+40
+00:01:14.121 --> 00:01:15.123
+How does it pick?
+
+41
+00:01:15.607 --> 00:01:17.870
+Every drill keeps a win and loss record.
+
+42
+00:01:18.371 --> 00:01:20.012
+Three losses with a low score retire it.
+
+43
+00:01:20.012 --> 00:01:21.636
+but one always stays active.
+
+44
+00:01:22.119 --> 00:01:24.210
+Two straight failures rewrite the lesson.
+
+45
+00:01:24.669 --> 00:01:26.258
+Lessons are ranked in code.
+
+46
+00:01:26.725 --> 00:01:28.832
+The same task gets the biggest bonus.
+
+47
+00:01:29.333 --> 00:01:31.683
+Fresher evidence with more wins adds to it.
+
+48
+00:01:32.166 --> 00:01:33.997
+A self introduction lesson transfers to an
+
+49
+00:01:33.997 --> 00:01:35.379
+unseen lab viva.
+
+50
+00:01:35.834 --> 00:01:37.751
+The verdict compares before and after.
+
+51
+00:01:38.149 --> 00:01:38.978
+If it didn't help.
+
+52
+00:01:38.978 --> 00:01:40.515
+the coach owns the mistake.
+
+53
+00:01:40.999 --> 00:01:42.346
+A win is remembered.
+
+54
+00:01:42.878 --> 00:01:44.795
+You watched a coach learn from its own miss.
+
+55
+00:01:45.296 --> 00:01:46.333
+In a simulated learner.
+
+56
+00:01:46.350 --> 00:01:48.441
+memory on cut repeat mistakes to about a third.
+
+57
+00:01:48.441 --> 00:01:50.013
+against half with memory off.
+
+58
+00:01:50.496 --> 00:01:52.724
+Unseen lab viva success was sixty-three percent
+
+59
+00:01:52.724 --> 00:01:54.037
+against forty-nine.
+
+60
+00:01:54.504 --> 00:01:56.283
+All fifty-four tests pass.
+
+61
+00:01:56.797 --> 00:01:58.680
+Your next attempt starts smarter.
+

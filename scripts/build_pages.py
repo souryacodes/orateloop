@@ -10,6 +10,15 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "site"
 STATIC_DIR = ROOT / "static"
 APP_DIR = ROOT / "app"
+DEMO_DIR = ROOT / "demo"
+
+DEMO_FILES = (
+    "index.html",
+    "captions.vtt",
+    "orateloop-demo.mp4",
+    "orateloop-demo-vertical.mp4",
+    "poster.jpg",
+)
 
 STATIC_FILES = (
     "app.js",
@@ -71,6 +80,11 @@ def build_site(out_dir: Path = DEFAULT_OUT) -> Path:
     for old, new in MANIFEST_REPLACEMENTS:
         manifest = manifest.replace(old, new)
     (out_dir / "manifest.webmanifest").write_text(manifest, encoding="utf-8")
+
+    demo_out = out_dir / "demo"
+    demo_out.mkdir()
+    for name in DEMO_FILES:
+        shutil.copy2(DEMO_DIR / name, demo_out / name)
     return out_dir
 
 

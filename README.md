@@ -6,7 +6,7 @@ Built for the **LearningPanda National AI Agents Hackathon 2026** — **Track 2:
 <p align="center">
   <a href="https://souryacodes.github.io/orateloop/"><img src="docs/badges/live-demo.svg" alt="Live demo: try OrateLoop" width="224" height="40"></a>
   &nbsp;
-  <a href="https://souryacodes.github.io/orateloop-demo/"><img src="docs/badges/demo-video.svg" alt="Demo video: watch 2:00" width="224" height="40"></a>
+  <a href="https://souryacodes.github.io/orateloop/demo/"><img src="docs/badges/demo-video.svg" alt="Demo video: watch 2:00" width="224" height="40"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@ OrateLoop helps diploma and college students practise **self-introductions, semi
 
 FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optional, with rule-based fallback)
 
-**Try it:** [Live app](https://souryacodes.github.io/orateloop/) · [Demo video (2:00)](https://souryacodes.github.io/orateloop-demo/) · [Run locally](#quick-start-on-linux)
+**Try it:** [Live app](https://souryacodes.github.io/orateloop/) · [Demo video (2:00)](https://souryacodes.github.io/orateloop/demo/) · [Run locally](#quick-start-on-linux)
 
 ## Highlights
 
@@ -230,13 +230,14 @@ orateloop/
 │   └── llm.py        # optional Groq calls + rule fallback
 ├── static/           # phone-first PWA frontend (HTML/CSS/JS + icons)
 ├── tests/            # 54 unit and API tests
+├── demo/             # hosted 2:00 demo video watch page, captions, poster and MP4s
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── badges/           # README live-demo and demo-video badges
 │   └── screenshots
 ├── scripts/
 │   ├── make_icons.py     # PWA icon generator (stdlib only)
-│   ├── build_pages.py    # builds the static browser demo for GitHub Pages
+│   ├── build_pages.py    # builds the static browser demo and hosted video page for GitHub Pages
 │   └── demo-bridge.js    # Pyodide API bridge + labelled sample mode for the live demo
 ├── simulate.py       # reproducible evaluation harness
 ├── RESULTS.md        # measured simulation output
@@ -263,7 +264,7 @@ node --check scripts/demo-bridge.js
 .venv/bin/python scripts/build_pages.py   # builds the browser demo into site/
 ```
 
-GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and pull requests. The frontend guard fails CI if `innerHTML` appears under `static/` or in `scripts/demo-bridge.js`. The Pages workflow rebuilds the live demo from `main` with `scripts/build_pages.py`. That build was verified end-to-end in Chromium: Pyodide engine boot, sample-mode baseline and post-drill attempts, verdict, lesson save and data deletion. Browser speech capture is exercised through `static/speech-test.html` and the API/UI contract tests; there is no full automated browser test suite.
+GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and pull requests. The frontend guard fails CI if `innerHTML` appears under `static/` or in `scripts/demo-bridge.js`. The Pages workflow rebuilds the live demo and the `/demo/` video page from `main` with `scripts/build_pages.py`. That build was verified end-to-end in Chromium: Pyodide engine boot, sample-mode baseline and post-drill attempts, verdict, lesson save and data deletion. Browser speech capture is exercised through `static/speech-test.html` and the API/UI contract tests; there is no full automated browser test suite.
 
 ## Privacy
 
@@ -316,7 +317,7 @@ MIT Licence © 2026 Sourya Goteti. See [`LICENSE`](LICENSE).
 - **Selected problem statement:** Track 2, PS07 — AI Agents That Learn From Experience and Mistakes.
 - **Public GitHub repository:** <https://github.com/souryacodes/orateloop>.
 - **Live app:** <https://souryacodes.github.io/orateloop/>.
-- **Demo video:** [Watch the 2:00 product demo](https://souryacodes.github.io/orateloop-demo/).
+- **Demo video:** [Watch the 2:00 product demo](https://souryacodes.github.io/orateloop/demo/).
 - **AI coding tools:** declared under [AI tools used](#ai-tools-used).
 
 ## AI tools used

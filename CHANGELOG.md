@@ -13,6 +13,7 @@ All notable changes to OrateLoop are documented here. The format follows [Keep a
 ### Changed
 
 - Demo video compressed to a strict 2:00 runtime and all repository/video-page references, chapters and captions updated to match.
+- Demo video watch page moved into the main GitHub Pages site at `/demo/`; the standalone `orateloop-demo` repository was removed.
 
 ## [1.0.0] - 2026-12-26
 

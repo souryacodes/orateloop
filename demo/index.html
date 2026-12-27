@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrateLoop — Demo video</title>
+  <meta name="description" content="Watch the 2:00 OrateLoop demo: a self-improving AI speaking coach that learns from every attempt.">
+  <meta property="og:title" content="OrateLoop — Demo video">
+  <meta property="og:description" content="Scores computed in code. Lessons that remember. Watch the 2:00 product demo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://souryacodes.github.io/orateloop/demo/">
+  <meta property="og:image" content="https://souryacodes.github.io/orateloop/demo/poster.jpg">
+  <link rel="canonical" href="https://souryacodes.github.io/orateloop/demo/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='700' fill='%23fff'%3EO%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121a22;
+      --panel-2: #18232d;
+      --ink: #f1f5f3;
+      --muted: #9eaaa6;
+      --line: rgba(241, 245, 243, .12);
+      --accent: #f59e0b;
+      --accent-2: #2dd4bf;
+      --radius: 18px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 82% -10%, rgba(245, 158, 11, .20), transparent 65%),
+        radial-gradient(760px 460px at 8% 8%, rgba(45, 212, 191, .12), transparent 62%),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -.02em; color: var(--ink); font-size: 18px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), #ef4444); color: #160d04; font-weight: 800;
+    }
+    .top-links { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); }
+    .top-links a { color: var(--muted); }
+    .top-links a:hover { color: var(--ink); }
+    main { padding: 12px 0 56px; }
+    .hero { text-align: center; margin: 18px auto 26px; max-width: 820px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px;
+      font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-transform: uppercase; letter-spacing: .12em; color: var(--accent-2);
+      border: 1px solid rgba(45, 212, 191, .28); background: rgba(45, 212, 191, .08);
+      border-radius: 999px; padding: 8px 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(32px, 5.4vw, 58px); line-height: 1.03; letter-spacing: -.04em; }
+    h1 span { background: linear-gradient(100deg, var(--accent), #fde68a 55%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { margin: 0 auto; max-width: 680px; color: var(--muted); font-size: clamp(15px, 1.8vw, 19px); }
+    .player-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 10px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.02) inset;
+    }
+    video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; aspect-ratio: 16 / 9; }
+    .player-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 6px 2px; color: var(--muted); font-size: 13px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; }
+    .pill b { color: var(--ink); font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid var(--line); color: var(--ink); background: var(--panel-2); font-weight: 600; font-size: 14px;
+    }
+    .btn:hover { text-decoration: none; border-color: rgba(45, 212, 191, .45); background: #1d2c37; }
+    .btn.primary { background: linear-gradient(135deg, #f59e0b, #f97316); border-color: transparent; color: #1b1105; }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; margin-top: 28px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .card h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .chapters { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+    .chapters button {
+      width: 100%; display: grid; grid-template-columns: 58px 1fr; align-items: baseline; gap: 10px; text-align: left;
+      background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 9px 10px; color: var(--ink);
+      font: inherit; cursor: pointer;
+    }
+    .chapters button:hover, .chapters button:focus-visible { background: var(--panel-2); border-color: var(--line); outline: none; }
+    .chapters time { font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); }
+    .chapters span { font-size: 14px; color: #d9e2df; }
+    .facts { display: grid; gap: 12px; margin-top: 14px; }
+    .fact { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+    .fact:first-child { border-top: 0; padding-top: 0; }
+    .fact dt { color: var(--muted); }
+    .fact dd { margin: 0; }
+    .note { margin-top: 18px !important; font-size: 13px; color: #7f8d88 !important; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+      .top-links .hide-sm { display: none; }
+      header { padding-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://github.com/souryacodes/orateloop" aria-label="OrateLoop repository">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>OrateLoop</span>
+      </a>
+      <nav class="top-links" aria-label="Links">
+        <a href="https://souryacodes.github.io/orateloop/"><strong>Try the live app</strong></a>
+        <a href="https://github.com/souryacodes/orateloop">GitHub repository</a>
+        <a class="hide-sm" href="orateloop-demo-vertical.mp4">Vertical cut</a>
+        <a class="hide-sm" href="captions.vtt">Captions</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Demo film · 2:00 · 1080p · captioned</p>
+        <h1>A speaking coach that <span>learns from every attempt.</span></h1>
+        <p class="lede">Watch how OrateLoop observes an attempt, diagnoses one weak skill, recalls a lesson, prescribes a drill, verifies the result and remembers what worked — with every score computed in code.</p>
+      </section>
+
+      <section aria-label="OrateLoop demo video">
+        <div class="player-card">
+          <video id="demo" controls playsinline preload="metadata" poster="poster.jpg">
+            <source src="orateloop-demo.mp4" type="video/mp4">
+            <track kind="captions" src="captions.vtt" srclang="en" label="English">
+            Your browser cannot play this video. <a href="orateloop-demo.mp4">Download the MP4</a>.
+          </video>
+          <div class="player-meta">
+            <span class="pill"><b>2:00.0</b> · 1920×1080 · 30 fps</span>
+            <span class="pill">Narration + burned captions · English</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://souryacodes.github.io/orateloop/">Try the live app ↗</a>
+          <a class="btn" href="orateloop-demo.mp4" download>Download MP4</a>
+          <a class="btn" href="orateloop-demo-vertical.mp4">41 s vertical cut</a>
+          <a class="btn" href="captions.vtt">Captions (.vtt)</a>
+          <a class="btn" href="https://github.com/souryacodes/orateloop">Source code</a>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="About the demo">
+        <div class="card">
+          <h2>Chapters</h2>
+          <p>Click a chapter to jump to that moment.</p>
+          <ol class="chapters" id="chapters">
+            <li><button type="button" data-t="0"><time>0:00</time><span>Cold open / problem</span></button></li>
+            <li><button type="button" data-t="17"><time>0:17</time><span>Open consent / the product</span></button></li>
+            <li><button type="button" data-t="74"><time>1:14</time><span>How it works: drill score &amp; retirement</span></button></li>
+            <li><button type="button" data-t="84"><time>1:24</time><span>How it works: lesson recall &amp; ranking</span></button></li>
+            <li><button type="button" data-t="103"><time>1:43</time><span>Verdict, results &amp; wrap-up</span></button></li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>What you’re watching</h2>
+          <p>OrateLoop is a self-improving AI speaking coach for self-introductions, seminars and lab vivas. It combines a FastAPI + SQLite agent loop with a phone-first PWA.</p>
+          <dl class="facts">
+            <div class="fact"><dt>Loop</dt><dd>Observe → diagnose → recall → drill → verify → learn</dd></div>
+            <div class="fact"><dt>Scoring</dt><dd>Pace, filler rate and long pauses computed in code, never by an LLM</dd></div>
+            <div class="fact"><dt>Memory</dt><dd>Versioned lessons, win/loss drill records, retirement and rewrites</dd></div>
+            <div class="fact"><dt>Built for</dt><dd>LearningPanda National AI Agents Hackathon 2026 · PS07</dd></div>
+          </dl>
+          <p class="note">Demo contains a simulated learner comparison, clearly labelled as simulated. All 54 repository tests pass. <a href="https://souryacodes.github.io/orateloop/">Try the live browser demo</a> to run the full loop yourself.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>OrateLoop · MIT licence</span>
+      <span><a href="https://github.com/souryacodes/orateloop">github.com/souryacodes/orateloop</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const video = document.getElementById('demo');
+    document.getElementById('chapters').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-t]');
+      if (!button) return;
+      video.currentTime = Number(button.dataset.t);
+      video.play().catch(() => {});
+      video.focus({ preventScroll: false });
+      video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>
