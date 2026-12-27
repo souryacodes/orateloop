@@ -49,25 +49,71 @@
 
   function ensureStatus() {
     if (statusEl) return statusEl;
+    if (!document.getElementById('demo-badge-styles')) {
+      const style = document.createElement('style');
+      style.id = 'demo-badge-styles';
+      style.textContent = `
+        body.orateloop-demo-badge-on { padding-bottom: 72px; }
+        #orateloop-demo-badge {
+          position: fixed;
+          right: 14px;
+          bottom: 14px;
+          z-index: 9999;
+          max-width: min(360px, calc(100vw - 28px));
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+          padding: 9px 12px;
+          border-radius: 12px;
+          background: rgba(15, 118, 110, .96);
+          color: #fff;
+          font: 600 12px/1.35 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+          box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+          border: 1px solid rgba(255, 255, 255, .22);
+          text-align: left;
+          pointer-events: auto;
+        }
+        #orateloop-demo-badge.is-error { background: rgba(153, 27, 27, .96); }
+        #orateloop-demo-badge a {
+          color: #d1fae5;
+          text-decoration: underline;
+          font-weight: 600;
+        }
+        #orateloop-demo-badge .demo-badge-close {
+          appearance: none;
+          flex: 0 0 auto;
+          width: 18px;
+          height: 18px;
+          padding: 0;
+          border: 0;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, .16);
+          color: #fff;
+          font: 700 12px/18px ui-sans-serif, system-ui, sans-serif;
+          cursor: pointer;
+        }
+        #orateloop-demo-badge .demo-badge-close:hover { background: rgba(255, 255, 255, .28); }
+        #orateloop-demo-badge .demo-badge-short { display: none; }
+        @media (max-width: 640px) {
+          body.orateloop-demo-badge-on { padding-bottom: 64px; }
+          #orateloop-demo-badge {
+            left: 12px;
+            right: 12px;
+            bottom: 10px;
+            max-width: none;
+            padding: 7px 10px;
+            font-size: 11.5px;
+          }
+          #orateloop-demo-badge .demo-badge-long { display: none; }
+          #orateloop-demo-badge .demo-badge-short { display: inline; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    document.body.classList.add('orateloop-demo-badge-on');
     statusEl = document.createElement('div');
     statusEl.id = 'orateloop-demo-badge';
     statusEl.setAttribute('role', 'status');
-    statusEl.style.cssText = [
-      'position:fixed',
-      'right:14px',
-      'bottom:14px',
-      'z-index:9999',
-      'max-width:min(360px, calc(100vw - 28px))',
-      'padding:9px 12px',
-      'border-radius:12px',
-      'background:rgba(15,118,110,.96)',
-      'color:#fff',
-      'font:600 12px/1.35 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif',
-      'box-shadow:0 8px 28px rgba(0,0,0,.22)',
-      'border:1px solid rgba(255,255,255,.22)',
-      'text-align:left',
-      'pointer-events:auto',
-    ].join(';');
     document.body.appendChild(statusEl);
     return statusEl;
   }
@@ -75,24 +121,40 @@
   function setStatus(message, state = 'loading') {
     const el = ensureStatus();
     el.replaceChildren();
-    if (state === 'error') {
-      el.style.background = 'rgba(153,27,27,.96)';
-    } else {
-      el.style.background = 'rgba(15,118,110,.96)';
-    }
+    el.classList.toggle('is-error', state === 'error');
+    el.style.opacity = state === 'ready' ? '.94' : '1';
+
     const label = document.createElement('span');
-    label.textContent = message;
-    el.appendChild(label);
+    label.className = 'demo-badge-label';
     if (state === 'ready') {
+      const long = document.createElement('span');
+      long.className = 'demo-badge-long';
+      long.textContent = message;
+      const short = document.createElement('span');
+      short.className = 'demo-badge-short';
+      short.textContent = 'Live demo · runs in your browser';
       const link = document.createElement('a');
       link.href = REPO_URL;
       link.target = '_blank';
       link.rel = 'noopener';
       link.textContent = ' · source ↗';
-      link.style.cssText = 'color:#d1fae5;text-decoration:underline;font-weight:600';
-      el.appendChild(link);
-      el.style.opacity = '.92';
+      label.append(long, short, link);
+    } else {
+      label.textContent = message;
     }
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'demo-badge-close';
+    close.setAttribute('aria-label', 'Dismiss browser demo badge');
+    close.title = 'Dismiss';
+    close.textContent = '×';
+    close.addEventListener('click', () => {
+      el.remove();
+      document.body.classList.remove('orateloop-demo-badge-on');
+    });
+
+    el.append(label, close);
   }
 
   function bytesToBase64(bytes) {
