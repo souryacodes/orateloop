@@ -27,7 +27,7 @@ OrateLoop helps diploma and college students practise **self-introductions, semi
 
 FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optional, with rule-based fallback)
 
-**Try it:** [Live app](https://souryacodes.github.io/orateloop/) · [Demo video (2:00)](https://souryacodes.github.io/orateloop/demo/) · [Run locally](#quick-start-on-linux)
+**Try it:** [Live app](https://souryacodes.github.io/orateloop/) · [Demo video (2:00)](https://souryacodes.github.io/orateloop/demo/) · [Run locally](#run-locally)
 
 ## Highlights
 
@@ -35,7 +35,7 @@ FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optio
 - **A real memory loop, not a chat transcript.** Outcomes create lessons with win/loss records, version history, automatic retirement of weak drills and rewrites when evidence contradicts a lesson.
 - **Transfer to unseen tasks.** Lessons for a skill transfer from `self_intro` and `seminar` to `lab_viva` using same-task, evidence and recency scoring.
 - **Privacy by design.** Consent gate, no stored audio or transcripts, and one-action deletion of all stored metrics, lessons and history.
-- **Phone-first PWA.** Works on a laptop browser or an Android phone over USB port forwarding, with an Agent Decision Trace showing every stage.
+- **Phone-first PWA.** Works on a Linux/Windows/macOS laptop, on an Android phone over USB port forwarding or on-device with Termux, with an Agent Decision Trace showing every stage.
 - **Measured like an experiment.** `simulate.py` runs the real agent loop against a temporary SQLite database, with memory on/off comparison and five PS07 metrics.
 
 ## Contents
@@ -43,8 +43,7 @@ FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optio
 - [Live demo](#live-demo)
 - [Problem and solution](#problem-and-solution)
 - [The loop](#the-loop)
-- [Quick start on Linux](#quick-start-on-linux)
-- [Phone over USB port forwarding](#phone-over-usb-port-forwarding)
+- [Run locally](#run-locally)
 - [PS07 expected capabilities](#ps07-expected-capabilities)
 - [Evaluation results](#evaluation-results)
 - [API](#api)
@@ -67,7 +66,7 @@ The GitHub Pages build serves the same phone-first PWA frontend and runs this re
 - **Local and disposable.** The demo SQLite database lives in browser `localStorage`; **Delete my data** removes that user's rows and clears local storage. Groq is disabled in the browser build, so coaching text uses the deterministic rule-based fallback.
 - **Best with a microphone in Chrome or Edge** on desktop or Android. Speech recognition is a browser feature (see [Limitations](#limitations)); sample mode needs only a modern browser with WebAssembly and `sqlite3`.
 
-The site is rebuilt from `main` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) whenever the repository changes. Prefer your own machine, the FastAPI backend or Groq feedback? Follow [Quick start on Linux](#quick-start-on-linux).
+The site is rebuilt from `main` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) whenever the repository changes. Prefer your own machine, the FastAPI backend or Groq feedback? Follow [Run locally](#run-locally) on Linux, Windows or Android.
 
 <p align="center">
   <img src="docs/screenshots/live-demo.png" alt="OrateLoop live demo: verdict screen with before/after metrics and Agent Decision Trace" width="820">
@@ -102,38 +101,158 @@ flowchart LR
 
 The **Agent Decision Trace** panel in the app shows these same six stages with the real metrics, scores and chosen drill. Detailed formulas and data flow are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-## Quick start on Linux
+## Run locally
 
-Prefer not to install anything? [Open the live demo](https://souryacodes.github.io/orateloop/) first. The steps below run the full FastAPI backend locally.
+Prefer not to install anything? [Open the live demo](https://souryacodes.github.io/orateloop/) first. The steps below run the full FastAPI backend, SQLite memory and PWA locally. **Python 3.11+** is required; Chrome or Edge is recommended for speech recognition. No Docker, Node build step, local model, vector database or paid service is needed.
 
-Tested with Python 3.11+ and SQLite from the standard library. No Docker, Node build step, local model, vector database or paid service is required. Chrome or Edge is recommended for speech recognition.
+| Platform | Recommended path | One-command start |
+| --- | --- | --- |
+| [Linux](#linux-and-macos) | Terminal + Python 3.11+ | `python3 scripts/run_local.py` |
+| [Windows 10/11](#windows-1011-powershell) | PowerShell + Python 3.11+ | `py -3 scripts\run_local.py` |
+| [macOS](#linux-and-macos) | Terminal + Python 3.11+ | `python3 scripts/run_local.py` |
+| [Android](#android) | Phone + laptop over USB (recommended) or Termux on-device | `python scripts/run_local.py` (auto-detects Termux) |
+
+### One-command setup (all platforms)
+
+Clone once:
+
+```bash
+git clone https://github.com/souryacodes/orateloop.git
+cd orateloop
+```
+
+The same launcher works on every platform, with or without `make`. It checks Python 3.11+, creates or repairs `.venv`, installs the pinned dependencies (cached by a requirements hash), copies `.env.example` to `.env` if it is missing (never overwriting an existing `.env`), checks that the port is free and starts <http://127.0.0.1:8000>:
+
+| Shell | Command |
+| --- | --- |
+| Linux / macOS | `python3 scripts/run_local.py` |
+| Windows PowerShell or cmd | `py -3 scripts\run_local.py` |
+| Android Termux | `python scripts/run_local.py` (Termux is detected automatically) |
+
+Open <http://127.0.0.1:8000> in Chrome or Edge, accept the consent screen and allow microphone access. Press `Ctrl+C` in the terminal to stop the server.
+
+| Flag | Purpose |
+| --- | --- |
+| `--dev` | Install `requirements-dev.txt` (pytest, Ruff and simulator tools) |
+| `--port 8001` | Use another port when 8000 is busy |
+| `--host 0.0.0.0` | Listen on a trusted LAN only (microphone still needs localhost or HTTPS) |
+| `--reinstall` | Force a fresh dependency install |
+| `--setup-only` | Prepare `.venv`, dependencies and `.env`, then exit |
+| `--no-venv` | Use the current Python interpreter instead of `.venv` (automatic on Termux) |
+
+### Linux and macOS
+
+**macOS (Homebrew)**
+
+```bash
+brew install python git
+```
+
+**Ubuntu / Debian**
 
 ```bash
 sudo apt update
-sudo apt install -y python3 python3-venv python3-pip adb
-
-cd ~/orateloop
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-
-# Optional: create local settings. .env is ignored by git.
-cp .env.example .env
-# Without a key (or with MOCK_LLM=1) the app uses the rule-based fallback.
-# To use Groq, set GROQ_API_KEY=your_key and MOCK_LLM=0 in .env.
-
-uvicorn app.main:app --host 127.0.0.1 --port 8000
+sudo apt install -y python3 python3-venv python3-pip git
 ```
 
-Or with `make`:
+**Fedora**
 
 ```bash
-make install   # runtime + test/lint tools
-make run
-make check     # lint, compile, JS checks, tests
+sudo dnf install -y python3 python3-pip git
 ```
 
-Open <http://127.0.0.1:8000> in Chrome or Edge, accept the consent screen and allow microphone access. For a runtime-only install use `pip install -r requirements.txt`.
+Then run the [one-command launcher](#one-command-setup-all-platforms), or set up manually:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt   # or requirements.txt for runtime only
+cp .env.example .env
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+With `make` on Linux/macOS: `make install` (or `make install-runtime`), `make run`, `make check`. `make run` also uses the launcher, so it repairs a missing `.venv` and installs dependencies when needed.
+
+### Windows 10/11 (PowerShell)
+
+Install Python 3.11+ and Git, then reopen PowerShell so `py` is on `PATH`:
+
+```powershell
+winget install -e --id Python.Python.3.12
+winget install -e --id Git.Git
+```
+
+Clone and run the launcher:
+
+```powershell
+git clone https://github.com/souryacodes/orateloop.git
+cd orateloop
+py -3 scripts\run_local.py
+```
+
+Manual equivalent without the launcher:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+If PowerShell blocks `Activate.ps1`, either allow scripts for this window only (`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`) or skip activation and call `.\.venv\Scripts\python.exe` directly. The [one-command launcher](#one-command-setup-all-platforms) avoids activation entirely. On Windows, replace `python3` with `py -3` and `cp` with `Copy-Item` for any other README commands.
+
+Verify from a second PowerShell window:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/api/health
+```
+
+### Android
+
+OrateLoop works on Android in two ways. Use **Option A** for the smoothest live microphone session (the backend runs on a laptop and the phone opens it over USB); use **Option B** when you want to run everything on the phone with no laptop.
+
+#### Option A - Android phone + laptop over USB (Linux, macOS or Windows)
+
+`adb reverse` maps the phone's `localhost:8000` to the laptop's local FastAPI server over the USB cable, so no Wi-Fi or firewall rule is needed and Chrome keeps a secure `localhost` context for speech recognition.
+
+1. On the phone, enable **Developer options** (tap **Build number** seven times), turn on **USB debugging**, connect the USB cable and approve the RSA debugging prompt.
+2. Install `adb` on the laptop:
+   - **Ubuntu / Debian:** `sudo apt install -y adb`
+   - **Fedora:** `sudo dnf install -y android-tools`
+   - **macOS:** `brew install android-platform-tools`
+   - **Windows PowerShell:** `winget install -e --id Google.PlatformTools`, then reopen PowerShell (or download [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and add the folder to `PATH`).
+3. Start the server on port 8000 with the [one-command launcher](#one-command-setup-all-platforms): `python3 scripts/run_local.py` on Linux/macOS or `py -3 scripts\run_local.py` on Windows.
+4. Confirm the phone is connected and forward the port:
+
+```bash
+adb devices
+adb reverse tcp:8000 tcp:8000
+adb reverse --list
+```
+
+5. On the phone, open <http://localhost:8000> in Chrome. Use Chrome's menu -> **Add to Home screen** to install the PWA. The phone still needs internet for Chrome's Google speech recognition.
+6. Remove the forwarding when finished:
+
+```bash
+adb reverse --remove tcp:8000
+```
+
+If port 8000 is busy on the laptop, start OrateLoop with `--port 8001` and run `adb reverse tcp:8001 tcp:8001`, then open `http://localhost:8001` on the phone. If `adb devices` shows `unauthorized`, unplug and replug the cable and approve the prompt; if it shows `offline`, run `adb kill-server` then `adb start-server`.
+
+#### Option B - On-device with Termux (no laptop)
+
+Install [Termux](https://f-droid.org/packages/com.termux/) from F-Droid or GitHub Releases (the Play Store build is outdated), then run:
+
+```bash
+pkg update && pkg upgrade -y
+pkg install -y python python-pip git
+git clone https://github.com/souryacodes/orateloop.git
+cd orateloop
+python scripts/run_local.py
+```
+
+The launcher detects Termux (via `TERMUX_VERSION` or the Termux `PREFIX`) and uses the current Python interpreter directly, equivalent to passing `--no-venv`; add `--no-venv` explicitly if you use a custom Termux setup. Open <http://127.0.0.1:8000> in Chrome on the same phone. Keep Termux in the foreground (or run `termux-wake-lock`) so Android does not pause the server. The first install may compile `pydantic-core`; if it fails, install the toolchain once with `pkg install -y rust clang binutils pkg-config` and rerun the launcher. Termux works well for trying the loop, but Option A is faster and more reliable for a full live speaking session.
 
 ### Configuration
 
@@ -146,28 +265,25 @@ Open <http://127.0.0.1:8000> in Chrome or Edge, accept the consent screen and al
 
 A Groq key belongs only in `.env`, which is ignored by git. `.env.example` contains no real key. The app works with no key and never computes scores with the LLM.
 
-## Phone over USB port forwarding
+### Verify and troubleshoot
 
-USB port forwarding lets the phone open the laptop server at its own `localhost` (a secure context for Chrome speech recognition) without exposing the server on Wi-Fi.
+Check the health endpoint after startup:
 
-1. On the Android phone, enable **Developer options** (tap **Build number** seven times), turn on **USB debugging**, connect the USB cable and approve the RSA debugging prompt.
-2. On the laptop, keep the server running on port 8000 (`uvicorn app.main:app --host 127.0.0.1 --port 8000`).
-3. Forward the port over USB:
+- **Linux, macOS, Termux:** `curl -s http://127.0.0.1:8000/api/health` returns `{"status":"ok"}`.
+- **Windows PowerShell:** `Invoke-RestMethod http://127.0.0.1:8000/api/health`.
 
-```bash
-adb devices
-adb reverse tcp:8000 tcp:8000
-adb reverse --list
-```
-
-4. On the phone, open <http://localhost:8000> in Chrome. Use **Add to Home screen** to install the PWA shell (`manifest.webmanifest` and 192/512 px icons).
-5. Remove the forwarding when finished:
-
-```bash
-adb reverse --remove tcp:8000
-```
-
-If `adb devices` shows `unauthorized`, unplug/replug and approve the prompt; if it shows `offline`, run `adb kill-server` then `adb start-server`. The phone still needs an internet connection for Chrome's Google speech recognition.
+| Symptom | Fix |
+| --- | --- |
+| `python3` not found on Linux | Install it with `sudo apt install -y python3 python3-venv python3-pip` (Ubuntu/Debian) or `sudo dnf install -y python3 python3-pip` (Fedora) |
+| `python3` not found on Windows | Use `py -3 ...`, or install Python 3.11+ with **Add python.exe to PATH** |
+| `ensurepip is not available` or `.venv` creation fails on Ubuntu/Debian | Install the venv package: `sudo apt install -y python3-venv`, then rerun the launcher |
+| `Activate.ps1 cannot be loaded` | Use the launcher, or run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` for this window only |
+| `uvicorn` not recognized | Activate `.venv` and run `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000` |
+| Port 8000 already in use | Add `--port 8001` to the launcher (and forward 8001 with `adb reverse` when using USB) |
+| Microphone is blocked or unavailable | Use Chrome/Edge on `http://127.0.0.1:8000` or `http://localhost:8000`; on Android check Chrome's microphone permission and internet connection, or use sample mode on the live demo |
+| Termux dependency build is slow or fails | Install build tools with `pkg install -y rust clang binutils pkg-config`, or use Option A |
+| Termux does not use `.venv` as expected | The launcher detects Termux automatically; pass `--no-venv` explicitly to force the current interpreter |
+| `adb` not found or phone unauthorized | Install platform-tools, replug the cable, approve the RSA prompt, or run `adb kill-server && adb start-server` |
 
 ## PS07 expected capabilities
 
@@ -229,7 +345,7 @@ orateloop/
 │   ├── db.py         # SQLite schema, lessons and history
 │   └── llm.py        # optional Groq calls + rule fallback
 ├── static/           # phone-first PWA frontend (HTML/CSS/JS + icons)
-├── tests/            # 54 unit and API tests
+├── tests/            # 71 unit and API tests
 ├── demo/             # hosted 2:00 demo video watch page, captions, poster and MP4s
 ├── docs/
 │   ├── ARCHITECTURE.md
@@ -238,7 +354,8 @@ orateloop/
 ├── scripts/
 │   ├── make_icons.py     # PWA icon generator (stdlib only)
 │   ├── build_pages.py    # builds the static browser demo and hosted video page for GitHub Pages
-│   └── demo-bridge.js    # Pyodide API bridge + labelled sample mode for the live demo
+│   ├── demo-bridge.js    # Pyodide API bridge + labelled sample mode for the live demo
+│   └── run_local.py      # cross-platform one-command launcher (Linux, macOS, Windows, Termux)
 ├── simulate.py       # reproducible evaluation harness
 ├── RESULTS.md        # measured simulation output
 └── .github/          # CI, Pages deployment, Dependabot, issue/PR templates
@@ -248,7 +365,7 @@ orateloop/
 
 ```bash
 make check        # ruff, compileall, JS syntax, no-innerHTML guard, pytest
-make test         # pytest -q (54 tests)
+make test         # pytest -q (71 tests)
 make simulate     # rewrites RESULTS.md using the real agent loop
 ```
 
@@ -264,7 +381,7 @@ node --check scripts/demo-bridge.js
 .venv/bin/python scripts/build_pages.py   # builds the browser demo into site/
 ```
 
-GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and pull requests. The frontend guard fails CI if `innerHTML` appears under `static/` or in `scripts/demo-bridge.js`. The Pages workflow rebuilds the live demo and the `/demo/` video page from `main` with `scripts/build_pages.py`. That build was verified end-to-end in Chromium: Pyodide engine boot, sample-mode baseline and post-drill attempts, verdict, lesson save and data deletion. Browser speech capture is exercised through `static/speech-test.html` and the API/UI contract tests; there is no full automated browser test suite.
+GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and pull requests, plus a launcher smoke job on Ubuntu and Windows that exercises `scripts/run_local.py --dev --setup-only`. On Windows without `make`, run `.\.venv\Scripts\python.exe -m pytest -q` and `.\.venv\Scripts\python.exe -m ruff check .` (see [Run locally](#run-locally)). The frontend guard fails CI if `innerHTML` appears under `static/` or in `scripts/demo-bridge.js`. The Pages workflow rebuilds the live demo and the `/demo/` video page from `main` with `scripts/build_pages.py`. That build was verified end-to-end in Chromium: Pyodide engine boot, sample-mode baseline and post-drill attempts, verdict, lesson save and data deletion. Browser speech capture is exercised through `static/speech-test.html` and the API/UI contract tests; there is no full automated browser test suite.
 
 ## Privacy
 

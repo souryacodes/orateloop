@@ -30,8 +30,12 @@ body:
     attributes:
       label: Where did you run it?
       options:
-        - Laptop browser (Chrome or Edge)
+        - Linux desktop (Chrome or Edge)
+        - Windows desktop (Chrome or Edge)
+        - macOS desktop (Chrome or Edge)
         - Android phone over USB (adb reverse)
+        - Android on-device (Termux)
+        - Live browser demo (GitHub Pages)
         - Tests or simulation
         - Other
     validations:

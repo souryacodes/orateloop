@@ -15,7 +15,7 @@ install-runtime:
 	$(PIP) install -r requirements.txt
 
 run:
-	$(BIN)/uvicorn app.main:app --host 127.0.0.1 --port 8000
+	$(PYTHON) scripts/run_local.py --host 127.0.0.1 --port 8000
 
 test:
 	$(BIN)/pytest -q

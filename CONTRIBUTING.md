@@ -4,13 +4,24 @@ Thanks for helping improve OrateLoop. This project is small on purpose: a FastAP
 
 ## Set up
 
+Use the cross-platform launcher from the repository root. It creates `.venv`, installs the dev
+requirements and copies `.env.example` to `.env` if needed:
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
+# Linux / macOS
+python3 scripts/run_local.py --dev --setup-only
+
+# Windows PowerShell
+py -3 scripts\run_local.py --dev --setup-only
 ```
 
-`requirements.txt` contains runtime-only dependencies. `requirements-dev.txt` adds `pytest`, `ruff`, and the `httpx2` transport used by FastAPI's `TestClient`. Development requires Python 3.11+ (required by the pinned FastAPI release).
+Windows developers without `make` can run `.\.venv\Scripts\python.exe -m pytest -q` and
+`.\.venv\Scripts\python.exe -m ruff check .`. See the README's
+[Run locally](README.md#run-locally) section for Linux, Windows and Android setup.
+
+`requirements.txt` contains runtime-only dependencies. `requirements-dev.txt` adds `pytest`,
+`ruff`, and the `httpx2` transport used by FastAPI's `TestClient`. Development requires Python
+3.11+ (required by the pinned FastAPI release).
 
 ## Run checks before opening a pull request
 
@@ -24,7 +35,7 @@ make check
 - `python -m compileall -q app tests scripts simulate.py`
 - `node --check static/app.js` and `node --check static/speech.js`
 - a grep guard that rejects `innerHTML` under `static/`
-- `pytest -q` (54 tests)
+- `pytest -q` (71 tests)
 
 You can also run individual targets:
 

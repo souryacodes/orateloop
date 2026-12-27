@@ -7,6 +7,7 @@ All notable changes to OrateLoop are documented here. The format follows [Keep a
 ### Added
 
 - Static browser demo for GitHub Pages (`scripts/build_pages.py`, `scripts/demo-bridge.js`): runs the repository's Python engine in the browser with Pyodide and SQLite, answers the same `/api/*` calls, and keeps the demo database in `localStorage`.
+- Cross-platform local launcher (`scripts/run_local.py`) for Linux, macOS, Windows and Android Termux, with cached dependency setup, broken-venv recovery, port preflight, `.env` bootstrapping, optional `--setup-only` mode and 17 unit tests. CI smoke-tests the launcher on Ubuntu and Windows.
 - Labelled sample mode in the browser demo with built-in example attempts for visitors without a microphone.
 - Pages deployment workflow, README live-app links and screenshots.
 
@@ -14,6 +15,7 @@ All notable changes to OrateLoop are documented here. The format follows [Keep a
 
 - Demo video compressed to a strict 2:00 runtime and all repository/video-page references, chapters and captions updated to match.
 - Demo video watch page moved into the main GitHub Pages site at `/demo/`; the standalone `orateloop-demo` repository was removed.
+- Local-run documentation expanded into a platform guide with Linux, Windows, Android over USB and Android Termux paths, configuration flags and troubleshooting.
 
 ## [1.0.0] - 2026-12-26
 

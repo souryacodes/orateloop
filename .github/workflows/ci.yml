@@ -59,3 +59,33 @@ jobs:
 
       - name: Run tests
         run: pytest -q
+
+      - name: Smoke test the launcher with the current interpreter
+        run: python scripts/run_local.py --dev --no-venv --setup-only
+
+  launcher:
+    name: Launcher (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up with the one-command launcher
+        run: python scripts/run_local.py --dev --setup-only
+
+      - name: Verify launcher environment (Unix)
+        if: runner.os != 'Windows'
+        run: .venv/bin/python -c "import fastapi, groq, dotenv, pytest, uvicorn; print('launcher venv ok')"
+
+      - name: Verify launcher environment (Windows)
+        if: runner.os == 'Windows'
+        run: .venv\Scripts\python.exe -c "import fastapi, groq, dotenv, pytest, uvicorn; print('launcher venv ok')"
