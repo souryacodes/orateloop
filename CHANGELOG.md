@@ -10,6 +10,10 @@ All notable changes to OrateLoop are documented here. The format follows [Keep a
 - Labelled sample mode in the browser demo with built-in example attempts for visitors without a microphone.
 - Pages deployment workflow, README live-app links and screenshots.
 
+### Changed
+
+- Demo video compressed to a strict 2:00 runtime and all repository/video-page references, chapters and captions updated to match.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

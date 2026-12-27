@@ -6,7 +6,7 @@ Built for the **LearningPanda National AI Agents Hackathon 2026** — **Track 2:
 <p align="center">
   <a href="https://souryacodes.github.io/orateloop/"><img src="docs/badges/live-demo.svg" alt="Live demo: try OrateLoop" width="224" height="40"></a>
   &nbsp;
-  <a href="https://souryacodes.github.io/orateloop-demo/"><img src="docs/badges/demo-video.svg" alt="Demo video: watch 2:54" width="224" height="40"></a>
+  <a href="https://souryacodes.github.io/orateloop-demo/"><img src="docs/badges/demo-video.svg" alt="Demo video: watch 2:00" width="224" height="40"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@ OrateLoop helps diploma and college students practise **self-introductions, semi
 
 FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optional, with rule-based fallback)
 
-**Try it:** [Live app](https://souryacodes.github.io/orateloop/) · [Demo video (2:54)](https://souryacodes.github.io/orateloop-demo/) · [Run locally](#quick-start-on-linux)
+**Try it:** [Live app](https://souryacodes.github.io/orateloop/) · [Demo video (2:00)](https://souryacodes.github.io/orateloop-demo/) · [Run locally](#quick-start-on-linux)
 
 ## Highlights
 
@@ -316,7 +316,7 @@ MIT Licence © 2026 Sourya Goteti. See [`LICENSE`](LICENSE).
 - **Selected problem statement:** Track 2, PS07 — AI Agents That Learn From Experience and Mistakes.
 - **Public GitHub repository:** <https://github.com/souryacodes/orateloop>.
 - **Live app:** <https://souryacodes.github.io/orateloop/>.
-- **Demo video:** [Watch the 2:54 product demo](https://souryacodes.github.io/orateloop-demo/).
+- **Demo video:** [Watch the 2:00 product demo](https://souryacodes.github.io/orateloop-demo/).
 - **AI coding tools:** declared under [AI tools used](#ai-tools-used).
 
 ## AI tools used
