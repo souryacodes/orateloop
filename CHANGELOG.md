@@ -4,6 +4,12 @@ All notable changes to OrateLoop are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Added
+
+- Static browser demo for GitHub Pages (`scripts/build_pages.py`, `scripts/demo-bridge.js`): runs the repository's Python engine in the browser with Pyodide and SQLite, answers the same `/api/*` calls, and keeps the demo database in `localStorage`.
+- Labelled sample mode in the browser demo with built-in example attempts for visitors without a microphone.
+- Pages deployment workflow, README live-app links and screenshots.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

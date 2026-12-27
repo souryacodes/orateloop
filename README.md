@@ -4,7 +4,14 @@
 Built for the **LearningPanda National AI Agents Hackathon 2026** — **Track 2: Agent Memory, Continual Learning and Orchestration**, problem statement **PS07: AI Agents That Learn From Experience and Mistakes** ([official problem statements](https://www.learningpanda.ai/hackathon)).
 
 <p align="center">
+  <a href="https://souryacodes.github.io/orateloop/"><img src="https://img.shields.io/badge/LIVE_DEMO-Try_OrateLoop-0f766e?style=for-the-badge" alt="Try the live OrateLoop app"></a>
+  &nbsp;
+  <a href="https://souryacodes.github.io/orateloop-demo/"><img src="https://img.shields.io/badge/DEMO_VIDEO-Watch_now-d97706?style=for-the-badge" alt="Watch the 2:54 OrateLoop demo video"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/souryacodes/orateloop/actions/workflows/ci.yml"><img src="https://github.com/souryacodes/orateloop/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/souryacodes/orateloop/actions/workflows/pages.yml"><img src="https://github.com/souryacodes/orateloop/actions/workflows/pages.yml/badge.svg?branch=main" alt="Pages deployment"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.11+"></a>
   <a href="https://www.learningpanda.ai/hackathon"><img src="https://img.shields.io/badge/LearningPanda-PS07-0f766e" alt="LearningPanda PS07"></a>
@@ -20,7 +27,7 @@ OrateLoop helps diploma and college students practise **self-introductions, semi
 
 FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optional, with rule-based fallback)
 
-**Demo video:** [Watch the 2:54 product demo](https://souryacodes.github.io/orateloop-demo/) (1080p, captioned).
+**Try it:** [Live app](https://souryacodes.github.io/orateloop/) · [Demo video (2:54)](https://souryacodes.github.io/orateloop-demo/) · [Run locally](#quick-start-on-linux)
 
 ## Highlights
 
@@ -33,6 +40,7 @@ FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optio
 
 ## Contents
 
+- [Live demo](#live-demo)
 - [Problem and solution](#problem-and-solution)
 - [The loop](#the-loop)
 - [Quick start on Linux](#quick-start-on-linux)
@@ -47,6 +55,23 @@ FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optio
 - [Contributing, security and licence](#contributing-security-and-licence)
 - [Hackathon submission notes](#hackathon-submission-notes)
 - [AI tools used](#ai-tools-used)
+
+## Live demo
+
+**Open the app:** <https://souryacodes.github.io/orateloop/> — no install, sign-up or API key.
+
+The GitHub Pages build serves the same phone-first PWA frontend and runs this repository's own Python engine (`app/metrics.py`, `app/drills.py`, `app/db.py`, `app/llm.py`, `app/agent.py`) directly in the browser with [Pyodide](https://pyodide.org/). A small bridge replaces FastAPI and answers the same `/api/health`, `/api/score`, `/api/diagnose`, `/api/verify` and `DELETE /api/user/{user_id}` calls, so the live demo is the real agent loop rather than a mock-up.
+
+- **Real loop, real code.** Scores, drill selection, outcome classification, lesson updates and every Agent Decision Trace step come from the Python modules in this repository.
+- **No microphone? Use sample mode.** One click switches speech capture to two built-in example attempts (about 20 s each) so anyone can watch the full observe → diagnose → recall → drill → verify → learn loop. It is clearly labelled as sample mode, and the scores still come from the real engine.
+- **Local and disposable.** The demo SQLite database lives in browser `localStorage`; **Delete my data** removes that user's rows and clears local storage. Groq is disabled in the browser build, so coaching text uses the deterministic rule-based fallback.
+- **Best with a microphone in Chrome or Edge** on desktop or Android. Speech recognition is a browser feature (see [Limitations](#limitations)); sample mode needs only a modern browser with WebAssembly and `sqlite3`.
+
+The site is rebuilt from `main` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) whenever the repository changes. Prefer your own machine, the FastAPI backend or Groq feedback? Follow [Quick start on Linux](#quick-start-on-linux).
+
+<p align="center">
+  <img src="docs/screenshots/live-demo.png" alt="OrateLoop live demo: verdict screen with before/after metrics and Agent Decision Trace" width="820">
+</p>
 
 ## Problem and solution
 
@@ -78,6 +103,8 @@ flowchart LR
 The **Agent Decision Trace** panel in the app shows these same six stages with the real metrics, scores and chosen drill. Detailed formulas and data flow are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Quick start on Linux
+
+Prefer not to install anything? [Open the live demo](https://souryacodes.github.io/orateloop/) first. The steps below run the full FastAPI backend locally.
 
 Tested with Python 3.11+ and SQLite from the standard library. No Docker, Node build step, local model, vector database or paid service is required. Chrome or Edge is recommended for speech recognition.
 
@@ -206,10 +233,13 @@ orateloop/
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   └── screenshots
+├── scripts/
+│   ├── make_icons.py     # PWA icon generator (stdlib only)
+│   ├── build_pages.py    # builds the static browser demo for GitHub Pages
+│   └── demo-bridge.js    # Pyodide API bridge + labelled sample mode for the live demo
 ├── simulate.py       # reproducible evaluation harness
 ├── RESULTS.md        # measured simulation output
-├── scripts/          # PWA icon generator
-└── .github/          # CI, Dependabot, issue/PR templates
+└── .github/          # CI, Pages deployment, Dependabot, issue/PR templates
 ```
 
 ## Testing and quality checks
@@ -227,10 +257,12 @@ Or run the tools directly:
 .venv/bin/python -m compileall -q app tests scripts simulate.py
 node --check static/app.js
 node --check static/speech.js
+node --check scripts/demo-bridge.js
 .venv/bin/pytest -q
+.venv/bin/python scripts/build_pages.py   # builds the browser demo into site/
 ```
 
-GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and pull requests. The frontend guard fails CI if `innerHTML` appears under `static/`. Browser speech capture is exercised through `static/speech-test.html` and the API/UI contract tests; there is no full automated browser test suite.
+GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and pull requests. The frontend guard fails CI if `innerHTML` appears under `static/` or in `scripts/demo-bridge.js`. The Pages workflow rebuilds the live demo from `main` with `scripts/build_pages.py`. That build was verified end-to-end in Chromium: Pyodide engine boot, sample-mode baseline and post-drill attempts, verdict, lesson save and data deletion. Browser speech capture is exercised through `static/speech-test.html` and the API/UI contract tests; there is no full automated browser test suite.
 
 ## Privacy
 
@@ -238,6 +270,7 @@ GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and
 - Recordings are processed in the browser for the live transcript. The app never sends or stores audio on the server. Transcript text arrives in the request payload for scoring/feedback, is not written to SQLite, and is not persisted. Groq receives transcript text only when configured; Google receives audio through Chrome speech recognition.
 - SQLite stores only experiences (metrics, skill, drill, success, cause, timestamps, LLM usage counts), lessons (drill, skill, lesson text, wins/losses, active flag, source task, version, updated time) and lesson history (old text versions and reasons). Browser `localStorage` stores the random user ID, consent flag, memory preference and the last failed drill note.
 - The footer **Delete my data** action calls `DELETE /api/user/{user_id}`, deletes that user's experiences, lessons and lesson history, and clears `localStorage`. Deletion is not authenticated, so deploy behind authentication or on a trusted local network.
+- On the GitHub Pages demo, the SQLite database stays in the browser's `localStorage`, Groq is disabled, no server receives data, and sample mode records no audio. Clearing site data removes the demo database.
 - The Groq API key belongs only in `.env`, which is ignored by git; `.env.example` has no real key. The app works with no key.
 
 ## Limitations
@@ -245,6 +278,7 @@ GitHub Actions runs the same checks on Python 3.11, 3.12 and 3.13 for pushes and
 - **Small data.** `RESULTS.md` comes from a synthetic learner (200 seeds × 30 practice sessions + 6 `lab_viva` sessions, 75/25 drill success and 20% task flip), not from real students. The 10 retrieval cases are hand-labelled and were authored alongside the ranking rules, so 10/10 is a sanity check, not an independent benchmark. There are no real LLM token or latency measurements yet; the simulation used the rule-based fallback (`0 real LLM calls`). Recall timing used a temporary database in `/dev/shm` when available, so the 0.916 ms figure is optimistic relative to HDD-backed storage.
 - **Filler detection.** Only the fixed list in `app/metrics.py` is detected: `um`, `uh`, `hmm`, `basically`, `actually`, `literally`, `like`, `you know`, `i mean`. Matching is whole-word/case-insensitive and transcript-based; other fillers are missed, and words such as "like" or "actually" can be false positives when used with their literal meaning.
 - **Browser speech.** `static/speech.js` uses the browser Web Speech API, which is supported in Chrome/Edge and may require an internet connection because audio goes to Google. Firefox/Safari and some embedded browsers are not supported. On Android, `continuous` is off and recognition restarts between segments; transcript accuracy affects every metric. Only metrics and lesson text are persisted, never audio or transcripts.
+- **Browser demo.** The GitHub Pages build runs the Python engine through Pyodide, which downloads Pyodide and the `sqlite3` package from jsDelivr on first visit and needs a modern browser with WebAssembly. It uses a local demo database in `localStorage`, disables Groq (rule-based coaching text only), and offers a clearly labelled sample mode with built-in transcripts instead of a microphone. It is a convenience demo; the FastAPI server is the reference deployment and the only one that supports real Groq feedback.
 - **Phone pause estimate.** On Android, long pauses are estimated from gaps between final recognition results (`pauseSource="gaps"`, 2-second threshold), not from raw audio. On laptop, an analyser estimates silence with RMS threshold `0.02` over 2 seconds (`pauseSource="analyser"`), with gap estimation as fallback. Both are approximations affected by microphone level, background noise and recognition timing.
 - **Other scope gaps.** Only pace, filler words and long pauses are measured; scores are coaching heuristics, not clinical or exam certification. "Changing plans" is next-drill selection, not a multi-session curriculum. Stale-lesson rewrite triggers after 2 consecutive failures for a drill. There is no semantic embedding model or vector database by design. The PWA has a manifest and icons but no service worker, so it is not an offline app. There is no account login; user identity is a random ID in `localStorage`, and the delete endpoint trusts that `user_id`. Browser speech capture is exercised through `static/speech-test.html`, not a full automated browser test suite. A lesson's `source_task` tracks its latest task rather than per-task history.
 
@@ -280,8 +314,9 @@ MIT Licence © 2026 Sourya Goteti. See [`LICENSE`](LICENSE).
 - **Event:** LearningPanda National AI Agents Hackathon 2026 (21–27 Dec 2026).
 - **Selected problem statement:** Track 2, PS07 — AI Agents That Learn From Experience and Mistakes.
 - **Public GitHub repository:** <https://github.com/souryacodes/orateloop>.
-- **AI coding tools:** declared under [AI tools used](#ai-tools-used).
+- **Live app:** <https://souryacodes.github.io/orateloop/>.
 - **Demo video:** [Watch the 2:54 product demo](https://souryacodes.github.io/orateloop-demo/).
+- **AI coding tools:** declared under [AI tools used](#ai-tools-used).
 
 ## AI tools used
 

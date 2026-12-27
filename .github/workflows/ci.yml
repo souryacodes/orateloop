@@ -48,11 +48,12 @@ jobs:
         run: |
           node --check static/app.js
           node --check static/speech.js
+          node --check scripts/demo-bridge.js
 
       - name: Ensure static frontend never uses innerHTML
         run: |
-          if grep -RIn "innerHTML" static; then
-            echo "innerHTML is forbidden in static/"
+          if grep -RIn "innerHTML" static scripts/demo-bridge.js; then
+            echo "innerHTML is forbidden in static/ and scripts/demo-bridge.js"
             exit 1
           fi
 

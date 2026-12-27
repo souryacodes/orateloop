@@ -25,7 +25,8 @@ lint:
 	$(PY) -m compileall -q app tests scripts simulate.py
 	node --check static/app.js
 	node --check static/speech.js
-	@if grep -RIn "innerHTML" static; then \
+	node --check scripts/demo-bridge.js
+	@if grep -RIn "innerHTML" static scripts/demo-bridge.js; then \
 		echo "innerHTML is forbidden in static/"; \
 		exit 1; \
 	fi
