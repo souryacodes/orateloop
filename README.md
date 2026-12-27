@@ -20,6 +20,8 @@ OrateLoop helps diploma and college students practise **self-introductions, semi
 
 FastAPI · SQLite · vanilla HTML/CSS/JS · Chrome Web Speech API · Groq (optional, with rule-based fallback)
 
+**Demo video:** [Watch the 2:54 product demo](https://souryacodes.github.io/orateloop-demo/) (1080p, captioned).
+
 ## Highlights
 
 - **Scores are computed in code, never by an LLM.** Pace, filler rate, pause rate, success, failure cause, lesson recall and drill choice are deterministic.
@@ -203,7 +205,6 @@ orateloop/
 ├── tests/            # 54 unit and API tests
 ├── docs/
 │   ├── ARCHITECTURE.md
-│   ├── DEMO.md       # 2–3 minute demo video script
 │   └── screenshots
 ├── simulate.py       # reproducible evaluation harness
 ├── RESULTS.md        # measured simulation output
@@ -280,7 +281,7 @@ MIT Licence © 2026 Sourya Goteti. See [`LICENSE`](LICENSE).
 - **Selected problem statement:** Track 2, PS07 — AI Agents That Learn From Experience and Mistakes.
 - **Public GitHub repository:** <https://github.com/souryacodes/orateloop>.
 - **AI coding tools:** declared under [AI tools used](#ai-tools-used).
-- **Demo video script:** [`docs/DEMO.md`](docs/DEMO.md) covers a 2–3 minute recording. The video itself is uploaded separately from this repo.
+- **Demo video:** [Watch the 2:54 product demo](https://souryacodes.github.io/orateloop-demo/).
 
 ## AI tools used
 
