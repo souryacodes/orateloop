@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="40" role="img" aria-label="Live demo: Try OrateLoop">
+  <title>Live demo: Try OrateLoop</title>
+  <defs>
+    <linearGradient id="g" x2="0" y2="100%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+    </linearGradient>
+    <clipPath id="r"><rect width="224" height="40" rx="6"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="94" height="40" fill="#3f4a48"/>
+    <rect x="94" width="130" height="40" fill="#0f766e"/>
+    <rect width="224" height="40" fill="url(#g)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="13.5" font-weight="700" letter-spacing=".6">
+    <text x="47" y="25.5">LIVE DEMO</text>
+    <text x="159" y="25.5">Try OrateLoop</text>
+  </g>
+</svg>

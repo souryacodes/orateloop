@@ -4,9 +4,9 @@
 Built for the **LearningPanda National AI Agents Hackathon 2026** — **Track 2: Agent Memory, Continual Learning and Orchestration**, problem statement **PS07: AI Agents That Learn From Experience and Mistakes** ([official problem statements](https://www.learningpanda.ai/hackathon)).
 
 <p align="center">
-  <a href="https://souryacodes.github.io/orateloop/"><img src="https://img.shields.io/badge/LIVE_DEMO-Try_OrateLoop-0f766e?style=for-the-badge" alt="Try the live OrateLoop app"></a>
+  <a href="https://souryacodes.github.io/orateloop/"><img src="docs/badges/live-demo.svg" alt="Live demo: try OrateLoop" width="224" height="40"></a>
   &nbsp;
-  <a href="https://souryacodes.github.io/orateloop-demo/"><img src="https://img.shields.io/badge/DEMO_VIDEO-Watch_now-d97706?style=for-the-badge" alt="Watch the 2:54 OrateLoop demo video"></a>
+  <a href="https://souryacodes.github.io/orateloop-demo/"><img src="docs/badges/demo-video.svg" alt="Demo video: watch 2:54" width="224" height="40"></a>
 </p>
 
 <p align="center">
@@ -232,6 +232,7 @@ orateloop/
 ├── tests/            # 54 unit and API tests
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── badges/           # README live-demo and demo-video badges
 │   └── screenshots
 ├── scripts/
 │   ├── make_icons.py     # PWA icon generator (stdlib only)
