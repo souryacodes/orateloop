@@ -47,13 +47,13 @@ make simulate
 
 These are not style preferences; they are the core contract of the project:
 
-1. **Scores are computed in code.** The LLM may write a clarity tip, explanation or lesson wording, but it never computes `wpm`, filler rate, pause rate, success, cause or drill choice.
-2. **No audio or transcripts are stored.** Audio stays in the browser for speech recognition. Transcript text may be sent in a request for scoring/feedback and to Groq when configured, but it is never written to SQLite.
-3. **The app works without an API key.** Every LLM call must have a deterministic rule-based fallback.
+1. **Scores are computed in code.** Nothing outside the codebase ever computes `wpm`, filler rate, pause rate, success, cause or drill choice.
+2. **No audio or transcripts are stored.** Audio stays in the browser for speech recognition. Transcript text may be sent in a request for scoring/feedback, but it is never written to SQLite.
+3. **The app works without an API key.**
 4. **API keys stay in `.env`.** `.env` is ignored by git; `.env.example` contains no secrets.
 5. **User text is rendered with `textContent`.** Never use `innerHTML` for transcripts, lessons, diagnostics or any user-controlled text.
-6. **Results are never invented.** If a number comes from a simulation, label it simulated. If a real LLM run has not happened, say so.
-7. **No Docker, React, npm build step, local models, vector database or paid service** is required.
+6. **Results are never invented.** If a number comes from a simulation, label it simulated. Do not claim real-world results that were never collected.
+7. **No Docker, React, npm build step, vector database or paid service** is required.
 
 ## Where things live
 
@@ -63,7 +63,7 @@ These are not style preferences; they are the core contract of the project:
 | `app/db.py` | SQLite schema, experiences, lessons, lesson history, deletion |
 | `app/drills.py` | Drill catalogue and drill selection/retirement |
 | `app/agent.py` | Observe → diagnose → recall → drill → verify → learn loop |
-| `app/llm.py` | Optional Groq calls with rule fallback |
+| `app/llm.py` | Coaching text with a deterministic rule-based path |
 | `app/main.py` | FastAPI routes and static file serving |
 | `static/` | Phone-first PWA frontend |
 | `scripts/` | Local launcher, Pyodide bridge and Pages build |

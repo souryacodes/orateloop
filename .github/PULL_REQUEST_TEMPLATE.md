@@ -13,7 +13,7 @@
 ## Checklist
 
 - [ ] `make check` passes (ruff, compile, JS syntax, innerHTML guard, pytest)
-- [ ] Scores are still computed in code, never by an LLM
+- [ ] Scores are still computed in code
 - [ ] No audio, transcripts, API keys or personal data are stored or committed
 - [ ] Rule-based fallback still works without an API key
 - [ ] User-facing text is rendered with `textContent`, never `innerHTML`

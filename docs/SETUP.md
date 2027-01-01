@@ -7,7 +7,6 @@ This guide covers local installation for the v0.1.0 prototype. The quickest rout
 - Python 3.11 or newer
 - Git
 - Chrome or Edge for live microphone capture (sample mode works in other modern browsers)
-- Optional: a Groq API key for clarity tips and lesson wording; the app works without one
 
 No Docker, Node build step, local model, vector database or paid service is required.
 
@@ -157,12 +156,9 @@ The launcher detects Termux (via `TERMUX_VERSION` or the Termux `PREFIX`) and us
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `GROQ_API_KEY` | empty | Optional Groq key. Empty means rule-based fallback only. |
-| `GROQ_MODEL` | `openai/gpt-oss-120b` | Groq model used for clarity and outcome text. |
-| `MOCK_LLM` | `1` in `.env.example` | `1` forces rules; set `0` to allow Groq calls when a key is present. |
 | `ORATELOOP_DB` | `orateloop.db` | SQLite file path. The default is created in the project root and ignored by git. |
 
-A Groq key belongs only in `.env`, which is ignored by git. `.env.example` contains no real key. The app works with no key and never computes scores with the LLM.
+Any API key belongs only in `.env`, which is ignored by git. `.env.example` contains no real key. The app needs no key to run, and scores are always computed in code.
 
 ## Verify and troubleshoot
 

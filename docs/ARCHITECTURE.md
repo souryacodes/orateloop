@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the v0.1.0 prototype. OrateLoop is a single-process FastAPI application that serves a phone-first static PWA and a small JSON API. One SQLite file stores structured memory. The LLM is optional and never computes scores.
+This document describes the v0.1.0 prototype. OrateLoop is a single-process FastAPI application that serves a phone-first static PWA and a small JSON API. One SQLite file stores structured memory. Scores are computed in code.
 
 ## System overview
 
@@ -19,25 +19,21 @@ flowchart TB
         Agent["app/agent.py<br/>six-stage learning loop"]
         Metrics["app/metrics.py<br/>metrics, validity, severity, success"]
         Drills["app/drills.py<br/>catalogue, scoring, retirement"]
-        LLM["app/llm.py<br/>optional Groq client + rule fallback"]
         DB[("SQLite<br/>orateloop.db")]
         API --> Agent
         Agent --> Metrics
         Agent --> Drills
-        Agent --> LLM
         Agent --> DB
     end
 
     Speech -->|"transcript + duration + pause count"| UI
     UI -->|"JSON requests"| API
-    LLM -.->|"optional coaching text"| Groq["Groq API"]
     Speech -.->|"audio for transcription"| Google["Google speech recognition"]
 ```
 
 - **Audio** stays in the browser for speech recognition.
 - **Transcripts** are sent to the server for scoring/feedback but are never written to SQLite.
-- **Groq** only writes clarity tips, explanations and lesson wording. It never computes scores, success, causes or drill choices.
-- **No API key** means every LLM stage uses deterministic rules.
+- **No API key** is required; coaching text uses deterministic rules.
 - **No build step**: plain HTML, CSS and ES modules are served directly.
 
 ## The six-stage loop
@@ -45,7 +41,7 @@ flowchart TB
 | Stage | What happens | Code |
 | --- | --- | --- |
 | OBSERVE | Reject attempts under 20 s or 30 words; compute words per minute, filler rate and long-pause rate. | `app/metrics.py` `compute_metrics`, `attempt_issues` |
-| DIAGNOSE | Pick the skill with the highest severity; get an optional clarity/structure rating and tip. | `agent.diagnose`, `metrics.weakest_skill`, `llm.judge_clarity` |
+| DIAGNOSE | Pick the skill with the highest severity and give a clarity tip. | `agent.diagnose`, `metrics.weakest_skill` |
 | RECALL | If memory is on, fetch active lessons for the weakest skill and rank them. | `agent.recall_lessons`, `db.get_lessons` |
 | DRILL | Choose the best active drill by smoothed win/loss score, retiring weak drills while keeping at least one active. | `drills.choose_drill`, `drills.drill_score` |
 | VERIFY | Re-record after the drill; compute the outcome and cause in code. | `agent.verify_experience`, `agent.classify_outcome` |
@@ -55,7 +51,7 @@ With memory off, recall is skipped and the drill is chosen at random from the we
 
 ## Scoring in code
 
-All scoring lives in `app/metrics.py`; no prompt can change a score.
+All scoring lives in `app/metrics.py` and is fully deterministic.
 
 ### Validity
 
@@ -108,7 +104,7 @@ Recall only considers active lessons for the **same skill**, then ranks them by:
 2.0 * same_task + min(wins + losses, 10) / 10 + recency
 ```
 
-`recency` is `1.0` for a lesson updated now and decreases linearly to `0.0` at 30 days old. Lessons from a different task are marked `transferred`. There is no embedding model or vector database.
+`recency` is `1.0` for a lesson updated now and decreases linearly to `0.0` at 30 days old. Lessons from a different task are marked `transferred`. There is no vector database.
 
 ### Lesson lifecycle
 
@@ -123,7 +119,7 @@ SQLite schema (`app/db.py`):
 
 | Table | Purpose |
 | --- | --- |
-| `experiences` | One row per diagnosed attempt: user, task, weakest skill, drill, before/after metrics, success, cause, timestamps and LLM timing/token counters. |
+| `experiences` | One row per diagnosed attempt: user, task, weakest skill, drill, before/after metrics, success, cause, timestamps and coaching-text timing/token counters. |
 | `lessons` | One row per `(user, skill, drill)`: lesson text, wins, losses, active flag, latest task, updated time and version. |
 | `lesson_history` | Archived lesson versions with the reason and time of each rewrite. |
 
@@ -142,22 +138,21 @@ SQLite schema (`app/db.py`):
 
 `/api/verify` returns `404` if the experience is missing or belongs to another user, and `409` if it was already verified. An invalid re-record returns `valid: false` and leaves the experience unverified so the user can retry.
 
-## LLM boundary and failure handling
+## Coaching-text boundary and failure handling
 
-- Model: `openai/gpt-oss-120b` by default, configurable with `GROQ_MODEL`.
-- Timeout: 15 seconds; no retries.
-- Prompts treat transcripts and metrics as untrusted data and request strict JSON.
-- Scores are validated to integers 1–5; lesson wording must be under 25 words.
-- Any error, timeout, missing key, mock mode or invalid JSON falls back to deterministic rules.
+- Coaching text covers clarity tips, outcome explanations and lesson wording only; it never changes a score, outcome, cause or drill choice.
+- External coaching-text calls use a 15-second timeout with no retries and treat transcripts and metrics as untrusted data, requesting strict JSON.
+- Clarity ratings are validated to integers 1–5; lesson wording must be under 25 words.
+- Any error, timeout or missing key falls back to deterministic rules.
 - Each stage records milliseconds and total tokens on the experience row.
-- The key is read from `.env` / the environment and is never logged or returned.
+- Any key is read from `.env` / the environment and is never logged or returned.
 
 ## Privacy boundaries
 
 | Data | Where it goes | Stored in SQLite? |
 | --- | --- | --- |
 | Audio | Browser to Google speech recognition | No |
-| Transcript | Browser to server for metrics; to Groq when enabled | No |
+| Transcript | Browser to server for metrics | No |
 | Metrics, drill, outcome, cause | Server → SQLite | Yes |
 | Lesson text, wins/losses, versions | Server → SQLite | Yes |
 | Random user ID, consent flag, memory preference | Browser `localStorage` | No (ID scopes rows) |
@@ -165,6 +160,6 @@ SQLite schema (`app/db.py`):
 ## Extension points
 
 - Add a drill in `app/drills.py`; scoring and retirement work automatically.
-- Add a metric or skill by extending `app/metrics.py` and `SKILL_METRIC_KEYS`; update prompt payloads and tests.
+- Add a metric or skill by extending `app/metrics.py` and `SKILL_METRIC_KEYS`; update payload shapes and tests.
 - Replace the rule-based recall score with another ranker while keeping the `recall_lessons` contract and `transferred` flags.
-- Keep the core invariants: no LLM scores, no stored audio/transcripts, no-key fallback, and `textContent` for user text.
+- Keep the core invariants: scores only in code, no stored audio/transcripts, no-key fallback, and `textContent` for user text.

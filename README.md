@@ -14,9 +14,9 @@
 
 > **Project status: v0.1.0 — early prototype.** The core loop, tests and simulated evaluation are in place. No classroom pilot has been run, and the API, data schema and interface may change.
 
-OrateLoop is a lightweight AI speaking coach for diploma and college students preparing for self-introductions, seminar talks and laboratory vivas. It measures three observable speaking behaviours, diagnoses one priority skill, recalls relevant lessons from structured memory, prescribes a short drill, verifies whether the next attempt improved, and updates what it remembers.
+OrateLoop is a lightweight speaking coach for diploma and college students preparing for self-introductions, seminar talks and laboratory vivas. It measures three observable speaking behaviours, diagnoses one priority skill, recalls relevant lessons from structured memory, prescribes a short drill, verifies whether the next attempt improved, and updates what it remembers.
 
-Assessment and decisions are deterministic. An optional language model writes coaching text only; it never computes a score, outcome or drill choice.
+Assessment and decisions are deterministic: every score, outcome and drill choice is computed in code.
 
 <p align="center">
   <img src="docs/screenshots/live-demo.png" alt="OrateLoop verdict screen with before/after metrics and the Agent Decision Trace" width="820">
@@ -85,9 +85,9 @@ With memory off, recall is skipped and the drill is chosen at random; outcomes a
 | **Measurement** | `app/metrics.py` | Implemented for three observable skills. The filler list is fixed and pauses are estimated from browser signals. |
 | **Decision loop** | `app/agent.py`, `app/drills.py` | Implemented as six deterministic stages. Lesson rewrites occur after two contradicted outcomes. |
 | **Structured memory** | `app/db.py` | Implemented in SQLite: experiences, lessons and version history. No embedding model or vector store. |
-| **Coaching text** | `app/llm.py` | Optional Groq calls for clarity tips and lesson wording, with a deterministic rule fallback. |
+| **Coaching text** | `app/llm.py` | Deterministic rule-based clarity tips, explanations and lesson wording. |
 | **Interface** | `static/` | Phone-first PWA with consent gate, Agent Decision Trace, deletion and sample mode. No accounts or instructor view. |
-| **Browser demo** | `scripts/build_pages.py`, `scripts/demo-bridge.js` | The Python engine runs through Pyodide with SQLite in `localStorage`; Groq is disabled. |
+| **Browser demo** | `scripts/build_pages.py`, `scripts/demo-bridge.js` | The Python engine runs through Pyodide with SQLite in `localStorage`; external calls are disabled. |
 | **Evaluation** | `simulate.py`, `RESULTS.md` | Reproducible simulation only. No student cohort or classroom trial has been run. |
 
 ## Evaluation
@@ -111,7 +111,6 @@ With memory off, recall is skipped and the drill is chosen at random; outcomes a
 - These are **simulated** results, not evidence of student learning gains. The full assumptions and retrieval labels are in [`RESULTS.md`](RESULTS.md).
 - The 10 retrieval cases are hand-labelled and were written alongside the ranking rules; 10/10 is a sanity check, not an independent benchmark.
 - Recall timing was measured on a temporary, memory-backed SQLite database where available; disk-backed storage will be slower.
-- No real LLM calls occurred: all 14,400 optional LLM stages used the rule-based fallback. Real latency and token cost remain unmeasured.
 
 Regenerate the results with:
 
@@ -152,12 +151,9 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `GROQ_API_KEY` | empty | Optional Groq key. Empty means deterministic rule-based coaching only. |
-| `GROQ_MODEL` | `openai/gpt-oss-120b` | Groq model used for optional clarity and outcome text. |
-| `MOCK_LLM` | `1` in `.env.example` | `1` forces rules; set `0` to allow Groq calls when a key is present. |
 | `ORATELOOP_DB` | `orateloop.db` | SQLite file path. The default is created in the project root and ignored by git. |
 
-The app works with no key. API keys belong only in `.env`, which is ignored by git.
+No API key is required to run the app. Any keys you add belong only in `.env`, which is ignored by git.
 
 </details>
 
@@ -188,7 +184,7 @@ orateloop/
 │   ├── metrics.py    # deterministic metrics, validity and outcome logic
 │   ├── drills.py     # drill catalogue, scoring and retirement
 │   ├── db.py         # SQLite schema, lessons and version history
-│   └── llm.py        # optional Groq calls and rule fallback
+│   └── llm.py        # coaching text and rule fallback
 ├── static/           # phone-first PWA frontend
 ├── scripts/          # local launcher, Pyodide bridge and Pages build
 ├── tests/            # 71 unit and API tests
@@ -214,7 +210,7 @@ Browser speech capture is exercised manually through `static/speech-test.html` a
 
 ## Privacy and security
 
-- Before the first recording, the consent gate states that the user must be 18+, that Chrome sends audio to Google for transcription, that transcript text may be sent to Groq when enabled, and that only scores and lessons are stored.
+- Before the first recording, the consent gate states that the user must be 18+, that Chrome sends audio to Google for transcription, and that only scores and lessons are stored.
 - Audio remains in the browser for speech recognition. Transcript text is sent in the request for scoring/feedback, but it is never written to SQLite.
 - SQLite stores metrics, drill choices, outcomes, lesson text and version history. Browser `localStorage` stores the random user ID, consent flag, memory preference and the last failed-drill note.
 - **Delete my data** removes the user's experiences, lessons and lesson history from SQLite and clears local browser state. Deletion is not authenticated and the app is intended for local or trusted use.
@@ -231,11 +227,10 @@ Report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md). D
 - **Browser dependency.** Live speech capture uses the Chrome/Edge Web Speech API and may require an internet connection. Firefox and Safari are not supported for capture.
 - **Lightweight identity.** The user ID is a random value in `localStorage`; the delete endpoint trusts it. There are no accounts or roles.
 - **Not an offline PWA.** The app has a manifest and icons but no service worker. The hosted browser build also requires a network connection for Pyodide on first use.
-- **Unbenchmarked optional LLM path.** Real Groq latency, cost and output quality have not been measured.
 
 **Next steps**
 
-1. **Validate** — run a supervised pre/post pilot with diploma or college students, collect independent relevance ratings, and benchmark optional LLM latency and cost.
+1. **Validate** — run a supervised pre/post pilot with diploma or college students, collect independent relevance ratings, and benchmark coaching-text latency and cost.
 2. **Extend** — add richer coaching signals, configurable filler lists and additional practice tasks while keeping assessment deterministic.
 3. **Scale** — add secure accounts, an instructor view, offline support and exportable progress reports if a pilot justifies them.
 4. **Research** — compare memory ranking, forgetting and transfer policies against larger labelled datasets and real learner outcomes.
@@ -247,6 +242,6 @@ Report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md). D
 - Participation follows the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - Release history is in [`CHANGELOG.md`](CHANGELOG.md).
 
-FastAPI, SQLite and the Python standard library form the runtime. Chrome Web Speech API / Google speech recognition and the Groq API are third-party services subject to their own terms and privacy policies.
+FastAPI, SQLite and the Python standard library form the runtime. Chrome Web Speech API / Google speech recognition is a third-party service subject to its own terms and privacy policy.
 
 MIT License © 2026 Sourya Goteti. See [`LICENSE`](LICENSE).

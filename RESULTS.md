@@ -19,13 +19,11 @@ SIMULATED LEARNER
 | 3. `lab_viva` success rate (unseen task) | 63.4% (387/610) | 49.0% (289/590) |
 | 4. Retrieval relevance, top-1 on 10 labelled situations | 100.0% (10/10) | n/a (memory off skips recall) |
 | 5a. Average recall time | 0.916 ms (3622 calls) | n/a (0 calls) |
-| 5b. LLM calls per loop | 2.00 stage calls/loop (7244 / 3622 loops) | 2.00 stage calls/loop (7156 / 3578 loops) |
-| 5c. Tokens and time from real LLM runs | none yet (0 real LLM calls; 7244 rule-fallback stage calls) | none yet (0 real LLM calls; 7156 rule-fallback stage calls) |
 
 ## Overhead notes
 
-- Total loops: 7200. Each loop invokes two LLM stages through the real agent: `judge_clarity` in diagnose and `explain_outcome` in verify.
-- Real LLM calls returning `source="llm"`: 0. Stage calls using rule-based fallback: 14400. No real Groq tokens or latency are reported because no real LLM runs occurred; tokens/time from real runs: none yet.
+- Total loops: 7200. Each loop invokes two coaching-text stages through the real agent: `judge_clarity` in diagnose and `explain_outcome` in verify.
+- All 14400 coaching-text stage calls used the rule-based fallback; no external calls occurred, so no external tokens or latency are reported.
 - Recall timing is measured with `time.perf_counter()` around the real `agent.recall_lessons` calls during memory-on sessions; memory-off sessions make no recall calls.
 
 ## Retrieval relevance labels
