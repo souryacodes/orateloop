@@ -1,4 +1,4 @@
-"""Build the static, in-browser demo site deployed to GitHub Pages."""
+"""Build the static, in-browser prototype deployed to GitHub Pages."""
 
 from __future__ import annotations
 
@@ -10,16 +10,6 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "site"
 STATIC_DIR = ROOT / "static"
 APP_DIR = ROOT / "app"
-DEMO_DIR = ROOT / "demo"
-
-DEMO_FILES = (
-    "index.html",
-    "captions.vtt",
-    "orateloop-demo.mp4",
-    "orateloop-demo-vertical.mp4",
-    "poster.jpg",
-)
-
 STATIC_FILES = (
     "app.js",
     "speech.js",
@@ -81,10 +71,6 @@ def build_site(out_dir: Path = DEFAULT_OUT) -> Path:
         manifest = manifest.replace(old, new)
     (out_dir / "manifest.webmanifest").write_text(manifest, encoding="utf-8")
 
-    demo_out = out_dir / "demo"
-    demo_out.mkdir()
-    for name in DEMO_FILES:
-        shutil.copy2(DEMO_DIR / name, demo_out / name)
     return out_dir
 
 

@@ -1,31 +1,45 @@
-# orateloop: rules for every task
+# Repository guide for coding agents
 
-GOAL
-AI speaking coach for diploma/college students (self-intro, seminar, viva).
-Hackathon statement PS07: the AGENT must learn from its own successes and mistakes.
-Loop: OBSERVE -> DIAGNOSE -> RECALL -> DRILL -> VERIFY -> LEARN
-Theme: autonomous, reliable, adaptive, self-improving.
-PS07 needs: record outcomes, find causes, write lessons, keep structured memory,
-recall relevant lessons, change plans, update stale lessons, transfer to unseen tasks.
-No model retraining.
+## Project
 
-HARDWARE AND STACK
-- Laptop: i3-2328M, 6 GB RAM, HDD, no GPU, Linux Mint Xfce.
-- Phone: Samsung Galaxy M05, 4 GB RAM, Android 16, Chrome.
-- Python FastAPI, SQLite (stdlib sqlite3), plain HTML/CSS/JS, Groq free API.
-- No Docker, React, npm build step, local models, vector DB or paid service.
+OrateLoop is a **v0.1.0 early prototype** of a speaking coach for self-introductions, seminar talks and laboratory vivas. The core loop is:
 
-LAYOUT
-app/ (main.py, db.py, metrics.py, drills.py, agent.py, llm.py)
-static/ (index.html, speech.js, app.js, styles.css)
-tests/, simulate.py, README.md, requirements.txt, .env.example
+`observe → diagnose → recall → drill → verify → learn`
 
-HARD RULES
-- Write all code fresh.
-- Scores are computed in code, never by the LLM.
-- Never store audio or transcripts. Store only metrics and lessons.
-- API key only in .env, and .env is in .gitignore.
-- The app must work with no API key (rule-based fallback).
-- Show user text with textContent, never innerHTML.
-- Never invent results or demo numbers.
-- Do only the current task. Run it, show me how to test it, list changed files, then stop.
+The learner model is simulated for evaluation; there is no classroom pilot yet. Keep claims and version numbers consistent with that status.
+
+## Stack
+
+- Python 3.11+ and FastAPI
+- SQLite through the standard library
+- Vanilla HTML, CSS and JavaScript
+- Optional Groq API for coaching text, with a deterministic rule fallback
+- No Docker, Node build step, local model or vector database
+
+## Commands
+
+```bash
+make check       # lint, compile, JS syntax, innerHTML guard, tests
+make test        # pytest
+make simulate    # regenerate RESULTS.md
+make run         # local launcher
+```
+
+## Core invariants
+
+1. Scores, validity, outcomes, causes and drill choices are computed in code, never by an LLM.
+2. Never store audio or transcripts in SQLite; store metrics and lessons only.
+3. The app must work without an API key through deterministic fallbacks.
+4. API keys belong only in `.env`; never commit secrets or personal data.
+5. Render user-controlled text with `textContent`, never `innerHTML`.
+6. Do not invent results. Simulation results stay labelled as simulated.
+7. Do not add Docker, React, a Node build step, a local model or a vector database without an explicit decision.
+
+## Change checklist
+
+- Run `make check`.
+- Update tests for behaviour changes.
+- Update `docs/ARCHITECTURE.md` or `docs/SETUP.md` when behaviour, setup or design changes.
+- Update `CHANGELOG.md` for user-visible changes.
+- Keep `README.md` claims aligned with evidence in `RESULTS.md`.
+- Regenerate screenshots when the interface changes.

@@ -4,34 +4,29 @@ All notable changes to OrateLoop are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
-### Added
+## [0.1.0] - 2027-01-01
 
-- Static browser demo for GitHub Pages (`scripts/build_pages.py`, `scripts/demo-bridge.js`): runs the repository's Python engine in the browser with Pyodide and SQLite, answers the same `/api/*` calls, and keeps the demo database in `localStorage`.
-- Cross-platform local launcher (`scripts/run_local.py`) for Linux, macOS, Windows and Android Termux, with cached dependency setup, broken-venv recovery, port preflight, `.env` bootstrapping, optional `--setup-only` mode and 17 unit tests. CI smoke-tests the launcher on Ubuntu and Windows.
-- Labelled sample mode in the browser demo with built-in example attempts for visitors without a microphone.
-- Pages deployment workflow, README live-app links and screenshots.
-
-### Changed
-
-- Demo video compressed to a strict 2:00 runtime and all repository/video-page references, chapters and captions updated to match.
-- Demo video watch page moved into the main GitHub Pages site at `/demo/`; the standalone `orateloop-demo` repository was removed.
-- Local-run documentation expanded into a platform guide with Linux, Windows, Android over USB and Android Termux paths, configuration flags and troubleshooting.
-
-## [1.0.0] - 2026-12-26
+Initial public prototype.
 
 ### Added
 
-- Six-stage learning loop: observe, diagnose, recall, drill, verify, learn.
-- Deterministic speech metrics for pace, filler words and long pauses, all computed in code.
+- Six-stage learning loop: observe, diagnose, recall, drill, verify and learn.
+- Deterministic metrics for pace, filler words and long pauses, computed in code.
 - SQLite memory for experiences, lessons and versioned lesson history.
-- Lesson recall with same-task, evidence and recency scoring, including same-skill transfer to unseen tasks.
-- Drill selection with smoothed win/loss scoring and automatic retirement of weak drills.
-- Rule-based coaching fallback that works without any API key, plus optional Groq clarity tips and lesson wording.
-- Phone-first PWA interface with consent gate, light/dark themes, Agent Decision Trace and data deletion.
-- Linux and Android USB port-forwarding setup instructions.
-- Reproducible simulation harness (`simulate.py`) and results in `RESULTS.md`.
-- 54 tests covering metrics, drills, database, agent loop, LLM fallback, API, PWA assets and data deletion.
-- GitHub Actions CI, Ruff linting, contribution/security/community files and architecture/demo docs.
+- Lesson recall using same-task, evidence and recency scores, including same-skill transfer to an unseen task.
+- Drill selection with smoothed win/loss scoring and retirement of weak drills.
+- Rule-based coaching fallback, with optional Groq clarity and outcome text.
+- Phone-first PWA with consent gate, Agent Decision Trace, sample mode and one-action data deletion.
+- Reproducible simulation harness in `simulate.py` with results recorded in `RESULTS.md`.
+- 71 tests covering metrics, drills, database operations, the agent loop, LLM fallback, the API and PWA assets.
+- Cross-platform local launcher, Linux/Windows/Android setup notes and an architecture guide.
+- GitHub Actions CI, Pages deployment of the browser prototype, Dependabot and community files.
 
-[Unreleased]: https://github.com/souryacodes/orateloop/compare/v1.0.0...main
-[1.0.0]: https://github.com/souryacodes/orateloop/releases/tag/v1.0.0
+### Notes
+
+- This is an early prototype. The API, database schema and interface may change.
+- Evaluation uses a simulated learner only; no student pilot has been conducted.
+- Real Groq latency and token cost have not been measured.
+
+[Unreleased]: https://github.com/souryacodes/orateloop/compare/v0.1.0...main
+[0.1.0]: https://github.com/souryacodes/orateloop/releases/tag/v0.1.0

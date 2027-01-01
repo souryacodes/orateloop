@@ -289,10 +289,12 @@ def test_run_server_stops_child_on_keyboard_interrupt(run_local, monkeypatch, ca
 
 def test_readme_documents_linux_windows_and_android_run_paths():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "## Run locally" in readme
-    assert "### Linux and macOS" in readme
-    assert "### Windows 10/11 (PowerShell)" in readme
-    assert "### Android" in readme
+    setup = (ROOT / "docs" / "SETUP.md").read_text(encoding="utf-8")
+    assert "## Quick start" in readme
+    assert "docs/SETUP.md" in readme
+    assert "## Linux and macOS" in setup
+    assert "## Windows 10/11 (PowerShell)" in setup
+    assert "## Android" in setup
     assert "quick-start-on-linux" not in readme
-    assert "android-tools" in readme
-    assert "Termux" in readme
+    assert "android-tools" in setup
+    assert "Termux" in setup

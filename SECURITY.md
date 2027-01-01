@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| `1.0.x` | Yes |
-| Earlier commits | Best effort only |
+| `0.1.x` | Yes |
+| Unreleased development | Best effort |
 
 ## Reporting a vulnerability
 
@@ -24,7 +24,7 @@ Please include:
 
 ## Security model and scope
 
-OrateLoop is designed as a local learning app, not a multi-tenant hosted service.
+OrateLoop is a local learning prototype, not a multi-tenant hosted service.
 
 - The default server binds to `127.0.0.1` in the documented commands.
 - There is no account login. A random browser-generated `user_id` scopes SQLite rows.

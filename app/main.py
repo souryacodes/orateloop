@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app import agent, db
+from app import __version__, agent, db
 from app.metrics import (
     attempt_issues,
     compute_metrics,
@@ -19,7 +19,7 @@ STATIC_DIR = BASE_DIR / "static"
 
 app = FastAPI(
     title="OrateLoop API",
-    version="1.0.0",
+    version=__version__,
     description=(
         "Self-improving speaking coach API. Scores are computed in code; "
         "coaching text has a deterministic rule-based fallback."

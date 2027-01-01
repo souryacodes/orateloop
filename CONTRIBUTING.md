@@ -1,11 +1,10 @@
 # Contributing to OrateLoop
 
-Thanks for helping improve OrateLoop. This project is small on purpose: a FastAPI server, SQLite, and vanilla HTML/CSS/JS, with no build step.
+Thanks for helping improve OrateLoop. The project is deliberately small: a FastAPI server, SQLite, and vanilla HTML/CSS/JS, with no build step.
 
 ## Set up
 
-Use the cross-platform launcher from the repository root. It creates `.venv`, installs the dev
-requirements and copies `.env.example` to `.env` if needed:
+Use the cross-platform launcher from the repository root. It creates `.venv`, installs the development requirements and copies `.env.example` to `.env` if needed:
 
 ```bash
 # Linux / macOS
@@ -15,13 +14,9 @@ python3 scripts/run_local.py --dev --setup-only
 py -3 scripts\run_local.py --dev --setup-only
 ```
 
-Windows developers without `make` can run `.\.venv\Scripts\python.exe -m pytest -q` and
-`.\.venv\Scripts\python.exe -m ruff check .`. See the README's
-[Run locally](README.md#run-locally) section for Linux, Windows and Android setup.
+Windows developers without `make` can run `.\.venv\Scripts\python.exe -m pytest -q` and `.\.venv\Scripts\python.exe -m ruff check .`. See the [setup guide](docs/SETUP.md) for Linux, Windows and Android instructions.
 
-`requirements.txt` contains runtime-only dependencies. `requirements-dev.txt` adds `pytest`,
-`ruff`, and the `httpx2` transport used by FastAPI's `TestClient`. Development requires Python
-3.11+ (required by the pinned FastAPI release).
+`requirements.txt` contains runtime-only dependencies. `requirements-dev.txt` adds `pytest`, `ruff`, and the `httpx2` transport used by FastAPI's `TestClient`. Development requires Python 3.11+.
 
 ## Run checks before opening a pull request
 
@@ -33,8 +28,8 @@ make check
 
 - `ruff check .`
 - `python -m compileall -q app tests scripts simulate.py`
-- `node --check static/app.js` and `node --check static/speech.js`
-- a grep guard that rejects `innerHTML` under `static/`
+- `node --check static/app.js` and `node --check static/speech.js` and `node --check scripts/demo-bridge.js`
+- a guard that rejects `innerHTML` under `static/` and in `scripts/demo-bridge.js`
 - `pytest -q` (71 tests)
 
 You can also run individual targets:
@@ -50,12 +45,12 @@ make simulate
 
 ## Project invariants
 
-These are not optional style preferences; they are the core contract of the project:
+These are not style preferences; they are the core contract of the project:
 
 1. **Scores are computed in code.** The LLM may write a clarity tip, explanation or lesson wording, but it never computes `wpm`, filler rate, pause rate, success, cause or drill choice.
 2. **No audio or transcripts are stored.** Audio stays in the browser for speech recognition. Transcript text may be sent in a request for scoring/feedback and to Groq when configured, but it is never written to SQLite.
 3. **The app works without an API key.** Every LLM call must have a deterministic rule-based fallback.
-4. **API keys stay in `.env`.** `.env` is ignored by git; `.env.example` must contain no secrets.
+4. **API keys stay in `.env`.** `.env` is ignored by git; `.env.example` contains no secrets.
 5. **User text is rendered with `textContent`.** Never use `innerHTML` for transcripts, lessons, diagnostics or any user-controlled text.
 6. **Results are never invented.** If a number comes from a simulation, label it simulated. If a real LLM run has not happened, say so.
 7. **No Docker, React, npm build step, local models, vector database or paid service** is required.
@@ -71,16 +66,16 @@ These are not optional style preferences; they are the core contract of the proj
 | `app/llm.py` | Optional Groq calls with rule fallback |
 | `app/main.py` | FastAPI routes and static file serving |
 | `static/` | Phone-first PWA frontend |
+| `scripts/` | Local launcher, Pyodide bridge and Pages build |
 | `simulate.py` | Reproducible simulation harness |
 | `tests/` | Unit and API tests |
-| `docs/` | Architecture, demo script and screenshots |
-
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the detailed design.
+| `docs/ARCHITECTURE.md` | Design, scoring and data-flow notes |
+| `docs/SETUP.md` | Platform setup and troubleshooting |
 
 ## Pull requests
 
-- Keep changes focused and update tests for bug fixes or behavior changes.
-- Update the README or PS07 capability table if behavior or evidence changes.
+- Keep changes focused and update tests for bug fixes or behaviour changes.
+- Update the README or capability notes if behaviour or evidence changes.
 - Regenerate screenshots if the visible UI changes.
 - Describe the problem, the change, and how you tested it.
 - Do not add generated files, `.env`, database files or `__pycache__` artifacts.
