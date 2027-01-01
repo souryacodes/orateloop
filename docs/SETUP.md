@@ -8,7 +8,7 @@ This guide covers local installation for the v0.1.0 prototype. The quickest rout
 - Git
 - Chrome or Edge for live microphone capture (sample mode works in other modern browsers)
 
-No Docker, Node build step, local model, vector database or paid service is required.
+No Docker, Node build step, vector database or paid service is required.
 
 ## One-command launcher
 

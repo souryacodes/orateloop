@@ -84,7 +84,7 @@ With memory off, recall is skipped and the drill is chosen at random; outcomes a
 | --- | --- | --- |
 | **Measurement** | `app/metrics.py` | Implemented for three observable skills. The filler list is fixed and pauses are estimated from browser signals. |
 | **Decision loop** | `app/agent.py`, `app/drills.py` | Implemented as six deterministic stages. Lesson rewrites occur after two contradicted outcomes. |
-| **Structured memory** | `app/db.py` | Implemented in SQLite: experiences, lessons and version history. No embedding model or vector store. |
+| **Structured memory** | `app/db.py` | Implemented in SQLite: experiences, lessons and version history. No vector store. |
 | **Coaching text** | `app/llm.py` | Deterministic rule-based clarity tips, explanations and lesson wording. |
 | **Interface** | `static/` | Phone-first PWA with consent gate, Agent Decision Trace, deletion and sample mode. No accounts or instructor view. |
 | **Browser demo** | `scripts/build_pages.py`, `scripts/demo-bridge.js` | The Python engine runs through Pyodide with SQLite in `localStorage`; external calls are disabled. |
