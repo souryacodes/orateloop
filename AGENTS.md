@@ -2,11 +2,11 @@
 
 ## Project
 
-OrateLoop is a **v0.1.0 early prototype** of a speaking coach for self-introductions, seminar talks and laboratory vivas. The core loop is:
+OrateLoop is an **early prototype in active development** of a speaking coach for self-introductions, seminar talks and laboratory vivas. The core loop is:
 
 `observe → diagnose → recall → drill → verify → learn`
 
-The learner model is simulated for evaluation; there is no classroom pilot yet. Keep claims and version numbers consistent with that status.
+The learner model is simulated for evaluation; there is no classroom pilot yet. Keep claims consistent with that status.
 
 ## Stack
 
@@ -40,6 +40,5 @@ make run         # local launcher
 - Run `make check`.
 - Update tests for behaviour changes.
 - Update `docs/ARCHITECTURE.md` or `docs/SETUP.md` when behaviour, setup or design changes.
-- Update `CHANGELOG.md` for user-visible changes.
 - Keep `README.md` claims aligned with evidence in `RESULTS.md`.
 - Regenerate screenshots when the interface changes.

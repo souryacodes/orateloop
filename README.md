@@ -6,13 +6,12 @@
 [![Pages](https://github.com/souryacodes/orateloop/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/souryacodes/orateloop/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
-[![Version](https://img.shields.io/badge/version-0.1.0-6b7280.svg)](CHANGELOG.md)
 
 <p align="center">
   <a href="https://souryacodes.github.io/orateloop/"><img src="docs/badges/live-demo.svg" alt="Live prototype: try OrateLoop" width="224" height="40"></a>
 </p>
 
-> **Project status: v0.1.0 — early prototype.** The core loop, tests and simulated evaluation are in place. No classroom pilot has been run, and the API, data schema and interface may change.
+> **Project status: in development — early prototype.** The core loop, tests and simulated evaluation are in place. No classroom pilot has been run, and the API, data schema and interface may change.
 
 OrateLoop is a lightweight speaking coach for diploma and college students preparing for self-introductions, seminar talks and laboratory vivas. It measures three observable speaking behaviours, diagnoses one priority skill, recalls relevant lessons from structured memory, prescribes a short drill, verifies whether the next attempt improved, and updates what it remembers.
 
@@ -80,7 +79,7 @@ With memory off, recall is skipped and the drill is chosen at random; outcomes a
 
 ## Prototype scope
 
-| Area | Implementation | Status in v0.1.0 |
+| Area | Implementation | Status |
 | --- | --- | --- |
 | **Measurement** | `app/metrics.py` | Implemented for three observable skills. The filler list is fixed and pauses are estimated from browser signals. |
 | **Decision loop** | `app/agent.py`, `app/drills.py` | Implemented as six deterministic stages. Lesson rewrites occur after two contradicted outcomes. |
@@ -240,7 +239,6 @@ Report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md). D
 - Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, invariants and the pull-request checklist.
 - Report security issues privately using [`SECURITY.md`](SECURITY.md).
 - Participation follows the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
-- Release history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 FastAPI, SQLite and the Python standard library form the runtime. Chrome Web Speech API / Google speech recognition is a third-party service subject to its own terms and privacy policy.
 

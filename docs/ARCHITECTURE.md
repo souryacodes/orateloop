@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the v0.1.0 prototype. OrateLoop is a single-process FastAPI application that serves a phone-first static PWA and a small JSON API. One SQLite file stores structured memory. Scores are computed in code.
+This document describes the current prototype (in development). OrateLoop is a single-process FastAPI application that serves a phone-first static PWA and a small JSON API. One SQLite file stores structured memory. Scores are computed in code.
 
 ## System overview
 

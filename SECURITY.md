@@ -2,10 +2,7 @@
 
 ## Supported versions
 
-| Version | Supported |
-| --- | --- |
-| `0.1.x` | Yes |
-| Unreleased development | Best effort |
+OrateLoop is in active development and has no released versions yet. Fixes and security patches are applied on the `main` branch on a best-effort basis.
 
 ## Reporting a vulnerability
 

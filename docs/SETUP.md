@@ -1,6 +1,6 @@
 # Setup and local development
 
-This guide covers local installation for the v0.1.0 prototype. The quickest route on every platform is the cross-platform launcher in `scripts/run_local.py`.
+This guide covers local installation for the current prototype (in development). The quickest route on every platform is the cross-platform launcher in `scripts/run_local.py`.
 
 **Requirements**
 
